@@ -1,0 +1,17 @@
+{
+  "name": "Wardrobe Quest \u2014 8-Bit Edition",
+  "short_name": "Wardrobe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0C14",
+  "theme_color": "#0B0C14",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1402,11 +1402,8 @@
     });
 
     function openWardrobeQuest() {
-      const cab = document.getElementById('wqCabinet');
-      cab.classList.add('open');
-      renderWardrobeQuest();
       sfxPowerup();
-      cab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.location.href = './manapps/wardrobe/';
     }
 
     document.getElementById('launchWqBtn').addEventListener('click', openWardrobeQuest);

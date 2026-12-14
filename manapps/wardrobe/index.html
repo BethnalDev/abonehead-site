@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wardrobe 8-Bit">
+  <meta name="theme-color" content="#0B0C14">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>WARDROBE QUEST // 8-BIT</title>
+  <style>
+    :root {
+      --bg: #0B0C14;
+      --panel: #131629;
+      --card: #191D36;
+      --well: #080910;
+      --nes-blue: #2A4BFF;
+      --nes-blue-dim: #1D2D8A;
+      --nes-gold: #FACC15;
+      --nes-cyan: #22D3EE;
+      --nes-green: #22C55E;
+      --nes-red: #EF4444;
+      --nes-orange: #F97316;
+      --ink: #F8FAFC;
+      --ink-muted: #94A3B8;
+      --swatch-frame: #64748B;
+      --pixel: "Press Start 2P", "Courier New", monospace;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 50%, rgba(0,0,0,0) 50%);
+      background-size: 100% 4px;
+    }
+
+    .app-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky 8-Bit Arcade HUD Console */
+    .verdict-console {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0B0C14;
+      border-bottom: 3px solid var(--nes-blue);
+      box-shadow: 0 3px 0 #000, inset 0 -2px 0 var(--nes-blue-dim);
+      padding: calc(8px + env(safe-area-inset-top)) 10px 9px;
+    }
+
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .brand-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pixel-coin {
+      width: 10px;
+      height: 10px;
+      background: var(--nes-gold);
+      box-shadow: inset -2px -2px 0 #B45309, inset 2px 2px 0 #FEF08A;
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      font-family: var(--pixel);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      color: var(--nes-gold);
+      text-shadow: 2px 2px 0 #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-keycap {
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      min-height: 30px;
+      padding: 0 7px;
+      border: 2px solid var(--nes-blue);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: inset -2px -2px 0 #0B0C14, inset 2px 2px 0 #26316E;
+    }
+    .icon-keycap:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .icon-keycap.sfx-on {
+      border-color: var(--nes-cyan);
+      color: var(--nes-cyan);
+    }
+
+    /* Main HUD Strip: Pixel Avatar + Status/Swatches + AUTO */
+    .hud-hero {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .avatar-stage {
+      width: 68px;
+      min-height: 78px;
+      background: #1A1F38;
+      border: 2px solid var(--nes-blue);
+      box-shadow: inset 0 0 0 2px #0B0C14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle pixel floor inside avatar box */
+    .avatar-stage::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, #2A3566 0 4px, #1D254A 4px 8px);
+    }
+    .avatar-svg {
+      width: 56px;
+      height: 68px;
+      position: relative;
+      z-index: 1;
+      image-rendering: pixelated;
+    }
+
+    .hud-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .hud-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ready-banner {
+      font-family: var(--pixel);
+      font-size: 10px;
+      text-shadow: 2px 2px 0 #000;
+      letter-spacing: 0.05em;
+    }
+    .ready-ok { color: var(--nes-gold); }
+    .ready-warn { color: var(--nes-orange); }
+    .ready-bad { color: var(--nes-red); }
+
+    .score-readout {
+      font-family: var(--pixel);
+      font-size: 9px;
+      padding: 4px 7px;
+      border: 2px solid currentColor;
+      background: var(--well);
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .score-ok { color: var(--nes-green); }
+    .score-warn { color: var(--nes-gold); }
+    .score-bad { color: var(--nes-red); }
+
+    /* 7-Segment Pixel Equipment Bar */
+    .swatch-strip-well {
+      background: var(--well);
+      border: 2px solid var(--nes-blue-dim);
+      padding: 3px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .seg-bar {
+      width: 100%;
+      height: 12px;
+      border: 1px solid var(--swatch-frame);
+      background-size: cover;
+      background-position: center;
+    }
+    .seg-btn.is-locked .seg-bar {
+      outline: 2px solid var(--nes-gold);
+      outline-offset: -1px;
+    }
+
+    .seg-idx {
+      font-family: var(--pixel);
+      font-size: 6px;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+    .seg-btn.is-locked .seg-idx { color: var(--nes-gold); }
+
+    /* Verdict Line + AUTO Button */
+    .verdict-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .verdict-line {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--well);
+      border: 2px solid var(--nes-blue-dim);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      line-height: 1.25;
+    }
+
+    .hw-btn {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 2px solid var(--nes-blue);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: inset -2px -2px 0 #0B0C14, inset 2px 2px 0 #2A3A8C;
+    }
+    .hw-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .hw-btn-accent {
+      background: var(--nes-gold);
+      color: #0B0C14;
+      border-color: #FEF08A;
+      box-shadow: inset -2px -2px 0 #B45309, inset 2px 2px 0 #FEF9C3;
+    }
+    .hw-btn-primary {
+      background: var(--nes-blue);
+      color: #fff;
+      border-color: #60A5FA;
+      box-shadow: inset -2px -2px 0 #1E293B, inset 2px 2px 0 #93C5FD;
+    }
+    .hw-btn-danger {
+      color: var(--nes-red);
+      border-color: var(--nes-red);
+      background: #2A0F14;
+      box-shadow: none;
+      min-height: 30px;
+      padding: 0 8px;
+    }
+
+    /* Filter & Preset Strip */
+    .controls-band {
+      padding: 8px 10px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .scroll-mask { position: relative; }
+    .scroll-mask::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 22px;
+      background: linear-gradient(90deg, rgba(11,12,20,0), var(--bg));
+      pointer-events: none;
+    }
+    .rail-section .scroll-mask::after {
+      background: linear-gradient(90deg, rgba(19,22,41,0), var(--panel));
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 18px;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .rocker-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 2px solid var(--nes-blue-dim);
+      background: var(--well);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rocker-pill.active {
+      background: var(--nes-blue-dim);
+      color: var(--nes-gold);
+      border-color: var(--nes-gold);
+    }
+    .rocker-pill.active::before {
+      content: "▶ ";
+      color: var(--nes-gold);
+    }
+
+    .preset-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      min-height: 32px;
+      padding: 0 10px;
+      border: 2px solid #2C345E;
+      background: var(--panel);
+      color: var(--ink);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .preset-chip.active {
+      border-color: var(--nes-cyan);
+      color: var(--nes-cyan);
+      background: #0F2336;
+    }
+
+    /* Category Carousels */
+    .rails-wrap {
+      padding: 6px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-section {
+      background: var(--panel);
+      border: 2px solid var(--nes-blue);
+      box-shadow: 3px 3px 0 #000;
+      padding: 9px 0 11px;
+    }
+
+    .rail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 8px;
+    }
+
+    .rail-title {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rail-num { color: var(--nes-cyan); }
+    .rail-count {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .lock-btn {
+      font-family: var(--pixel);
+      font-size: 7px;
+      min-height: 28px;
+      padding: 0 9px;
+      border: 2px solid #334155;
+      background: var(--well);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .lock-btn.locked {
+      background: #2E2408;
+      border-color: var(--nes-gold);
+      color: var(--nes-gold);
+    }
+
+    .carousel {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 2px 24px 2px 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .item-card {
+      scroll-snap-align: center;
+      flex: 0 0 146px;
+      background: var(--card);
+      border: 2px solid #2D3561;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      box-shadow: inset -2px -2px 0 #0E1122, inset 2px 2px 0 #262E57;
+    }
+
+    .item-card.off-mode {
+      filter: grayscale(0.8);
+      border-style: dashed;
+      opacity: 0.65;
+    }
+
+    .item-card.selected {
+      background: #1E254D;
+      border: 2px solid var(--nes-gold);
+      border-style: solid;
+      filter: none;
+      opacity: 1;
+      box-shadow: 0 0 0 2px #000, inset 0 0 0 1px rgba(250,204,21,0.35);
+    }
+    .item-card.selected::after {
+      content: "★";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 11px;
+      color: var(--nes-gold);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    /* Neutral grey-framed swatch well so subtle menswear tones stay color-accurate */
+    .swatch-well {
+      padding: 2px;
+      background: #CBD5E1;
+      border: 2px solid #0B0C14;
+      flex-shrink: 0;
+    }
+
+    .swatch-box {
+      display: block;
+      width: 24px;
+      height: 24px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .fit-pill {
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      padding: 3px 5px;
+      border: 1px solid currentColor;
+      background: var(--well);
+      margin-right: 12px;
+    }
+    .fit-ok { color: var(--nes-green); }
+    .fit-warn { color: var(--nes-gold); }
+    .fit-bad { color: var(--nes-red); }
+
+    .item-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .item-meta {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.22;
+    }
+
+    .clash-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--nes-red);
+      margin-top: 2px;
+    }
+    .clash-tag.warn-tag { color: var(--nes-gold); }
+
+    .to-buy-tag {
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--nes-cyan);
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .subview-pad {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 2px solid var(--nes-blue);
+      box-shadow: 3px 3px 0 #000;
+      padding: 11px 12px;
+    }
+
+    .info-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .info-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-code {
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      color: #0B0C14;
+      background: var(--nes-gold);
+      padding: 3px 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-saved-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      background: var(--well);
+      border: 2px solid var(--nes-blue-dim);
+      padding: 3px;
+      margin-bottom: 6px;
+    }
+    .mini-saved-bar span {
+      height: 9px;
+      border: 1px solid #475569;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .info-card p {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Closet Editor Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    @media (min-width: 560px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-lbl {
+      display: block;
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      color: var(--nes-cyan);
+      margin-bottom: 5px;
+    }
+
+    .hw-input, .hw-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 2px solid var(--nes-blue-dim);
+      background: var(--well);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .photo-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--well);
+      border: 2px solid var(--nes-blue-dim);
+      padding: 9px;
+    }
+
+    .photo-preview {
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--nes-gold);
+      background: var(--panel);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--ink-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-input {
+      width: 38px;
+      height: 34px;
+      border: 2px solid var(--nes-blue);
+      background: var(--panel);
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .closet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 2px solid var(--well);
+    }
+    .closet-row:last-child { border-bottom: none; }
+
+    .closet-row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .file-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Bottom Arcade Tab Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #0B0C14;
+      border-top: 3px solid var(--nes-blue);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      background: var(--panel);
+      min-height: 44px;
+      padding: 5px 4px;
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .nav-btn.active {
+      background: #1B2352;
+      border-color: var(--nes-gold);
+      color: var(--nes-gold);
+    }
+    .nav-btn.active .nav-dot { background: var(--nes-gold); }
+    .nav-dot {
+      width: 14px;
+      height: 3px;
+      background: #334155;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--nes-gold);
+      color: #0B0C14;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 8px 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STICKY 8-BIT ARCADE HUD -->
+    <div class="verdict-console">
+      <div class="console-top">
+        <div class="brand-unit">
+          <a href="../../" class="icon-keycap" style="text-decoration:none; color:#38BDF8; border-color:#38BDF8;" title="Back to ManApps">← MANAPPS</a>
+          <span class="pixel-coin"></span>
+          <span class="brand-label" id="app-title">WARDROBE QUEST</span>
+        </div>
+        <div class="top-right">
+          <button type="button" class="icon-keycap" id="btn-sfx" title="Toggle 8-Bit Sound Effects">SFX:OFF</button>
+          <button type="button" class="icon-keycap" id="btn-save-fav" title="Save Look">+SAVE</button>
+          <button type="button" class="icon-keycap" id="btn-mark-worn" title="Log Worn Today">✓WORN</button>
+        </div>
+      </div>
+
+      <div class="hud-hero">
+        <div class="avatar-stage" id="avatar-stage" title="Live 8-Bit Loadout Preview"></div>
+        <div class="hud-right">
+          <div class="hud-status-row">
+            <span class="ready-banner ready-ok" id="ready-banner">READY!</span>
+            <span class="score-readout score-ok" id="score-badge">10/10</span>
+          </div>
+          <div class="swatch-strip-well" id="swatch-stack"></div>
+          <div class="verdict-row">
+            <div class="verdict-line" id="verdict-text">Loading loadout...</div>
+            <button type="button" class="hw-btn hw-btn-accent" id="btn-autocomplete">AUTO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: MATCHER -->
+    <div id="view-matcher" class="view-panel active">
+      <div class="controls-band">
+        <div class="scroll-mask"><div class="h-scroll" id="filter-bar"></div></div>
+        <div class="scroll-mask"><div class="h-scroll" id="preset-bar"></div></div>
+      </div>
+      <div class="rails-wrap" id="rails-wrap"></div>
+    </div>
+
+    <!-- VIEW 2: SAVED & LOG -->
+    <div id="view-saved" class="view-panel">
+      <div class="subview-pad" id="saved-content"></div>
+    </div>
+
+    <!-- VIEW 3: CLOSET EDITOR -->
+    <div id="view-closet" class="view-panel">
+      <div class="subview-pad">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title"><span class="spec-code">ADD</span> New Garment / Photo</span>
+            <span class="item-meta">Saved on device</span>
+          </div>
+
+          <div class="photo-picker-row">
+            <div class="photo-preview" id="add-photo-preview">NO IMG</div>
+            <div style="flex:1; min-width:0;">
+              <div class="color-row">
+                <label for="add-photo-input" class="hw-btn hw-btn-primary" style="min-height:34px; cursor:pointer;">📷 SNAP</label>
+                <input type="file" id="add-photo-input" class="file-hidden" accept="image/*" capture="environment">
+                <input type="color" id="add-color-input" class="color-input" value="#3B82F6" title="Swatch color">
+                <button type="button" class="icon-keycap" id="btn-clear-photo" style="display:none;">CLR</button>
+              </div>
+              <p style="margin-top:6px;">Snapping a photo auto-samples the fabric color &amp; updates your 8-bit avatar.</p>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-lbl" for="add-cat">CATEGORY</label>
+              <select id="add-cat" class="hw-select">
+                <option value="shirt">01 Shirt</option>
+                <option value="trouser">02 Trouser</option>
+                <option value="jumper">03 Jumper</option>
+                <option value="outer">04 Blazer / Coat</option>
+                <option value="shoe">05 Footwear</option>
+                <option value="belt">06 Belt</option>
+                <option value="watch">07 Watch</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="add-tone">COLOR FAMILY</label>
+              <select id="add-tone" class="hw-select">
+                <option value="white">White / Cream</option>
+                <option value="light-blue" selected>Light Blue</option>
+                <option value="blue-dark">Navy / Dark Blue</option>
+                <option value="blue-mid">Slate / Grey</option>
+                <option value="warm-brown">Brown / Caramel</option>
+                <option value="tan">Tan / Beige</option>
+                <option value="olive">Olive / Green</option>
+                <option value="pink">Pink / Accent</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="add-name">ITEM NAME</label>
+              <input type="text" id="add-name" class="hw-input" placeholder="e.g., Olive Overshirt">
+            </div>
+            <div>
+              <label class="field-lbl" for="add-meta">BRAND / FIT NOTE</label>
+              <input type="text" id="add-meta" class="hw-input" placeholder="e.g., Classic • Fall">
+            </div>
+            <div>
+              <label class="field-lbl" for="add-style">PATTERN / IMPACT</label>
+              <select id="add-style" class="hw-select">
+                <option value="solid">Solid / Quiet</option>
+                <option value="striped">Striped / Patterned</option>
+                <option value="statement">Loud Statement</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="add-formality">FORMALITY &amp; STATUS</label>
+              <div style="display:flex; gap:6px;">
+                <select id="add-formality" class="hw-select" style="flex:1;">
+                  <option value="casual">Casual</option>
+                  <option value="smart">Smart</option>
+                </select>
+                <select id="add-owned" class="hw-select" style="flex:1;">
+                  <option value="true">Owned</option>
+                  <option value="false">To-Buy</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="button" class="hw-btn hw-btn-accent" id="btn-add-item" style="flex:1;">+ EQUIP TO CLOSET</button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title"><span class="spec-code">SYNC</span> Backup &amp; Share</span>
+            <div class="card-actions">
+              <button type="button" class="icon-keycap" id="btn-export-json">EXPORT</button>
+              <label for="import-json-input" class="icon-keycap" style="cursor:pointer;">IMPORT</label>
+              <input type="file" id="import-json-input" class="file-hidden" accept="application/json,.json">
+            </div>
+          </div>
+          <p>Export <code>wardrobe.json</code> to back up edits or share a closet template. Import any JSON file to switch closets.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title"><span class="spec-code">EDIT</span> Inventory</span>
+            <button type="button" class="hw-btn hw-btn-danger" id="btn-reset-closet">RESET</button>
+          </div>
+          <div class="h-scroll" id="closet-cat-filter" style="margin-bottom:8px;"></div>
+          <div id="closet-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: GOLDEN RULES -->
+    <div id="view-rules" class="view-panel">
+      <div class="subview-pad" id="rules-content"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="nav-btn active" data-tab="matcher">
+        <span class="nav-dot"></span>
+        <span>01 EQUIP</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="saved">
+        <span class="nav-dot"></span>
+        <span>02 SAVED</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="closet">
+        <span class="nav-dot"></span>
+        <span>03 CLOSET</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="rules">
+        <span class="nav-dot"></span>
+        <span>04 RULES</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const EMBEDDED_WARDROBE = {
+  "meta": {
+    "title": "WARDROBE QUEST"
+  },
+  "categories": [
+    {
+      "id": "shirt",
+      "num": "01",
+      "label": "Shirt"
+    },
+    {
+      "id": "trouser",
+      "num": "02",
+      "label": "Trouser"
+    },
+    {
+      "id": "jumper",
+      "num": "03",
+      "label": "Jumper"
+    },
+    {
+      "id": "outer",
+      "num": "04",
+      "label": "Blazer / Coat"
+    },
+    {
+      "id": "shoe",
+      "num": "05",
+      "label": "Footwear"
+    },
+    {
+      "id": "belt",
+      "num": "06",
+      "label": "Belt"
+    },
+    {
+      "id": "watch",
+      "num": "07",
+      "label": "Watch"
+    }
+  ],
+  "items": {
+    "shirt": [
+      {
+        "id": "s-white",
+        "name": "Solid White OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#FFFFFF",
+        "swatch": "#FFFFFF",
+        "color": "white",
+        "pattern": "solid",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-light-blue",
+        "name": "Solid Light Blue OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#93C5FD",
+        "swatch": "#93C5FD",
+        "color": "light-blue",
+        "pattern": "solid",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-blue-stripe",
+        "name": "Blue Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#60A5FA",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#60A5FA 0 3px,#FFFFFF 3px 6px)",
+        "color": "blue-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-green-stripe",
+        "name": "Green Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#34D399",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#34D399 0 3px,#FFFFFF 3px 6px)",
+        "color": "green-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-pink-stripe",
+        "name": "Pink Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#F472B6",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#F472B6 0 3px,#FFFFFF 3px 6px)",
+        "color": "pink-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-dress-white",
+        "name": "White Dress Twill",
+        "meta": "Smart Collar",
+        "hex": "#F8FAFC",
+        "swatch": "linear-gradient(135deg,#FFFFFF 0%,#F1F5F9 100%)",
+        "color": "white",
+        "pattern": "solid",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "s-dress-blue",
+        "name": "Light Blue Dress Twill",
+        "meta": "Smart Collar",
+        "hex": "#BAE6FD",
+        "swatch": "linear-gradient(135deg,#CFE8FF 0%,#93C5FD 100%)",
+        "color": "light-blue",
+        "pattern": "solid",
+        "formality": "smart",
+        "owned": true
+      }
+    ],
+    "trouser": [
+      {
+        "id": "c-navy",
+        "name": "Deep Navy Chinos",
+        "meta": "Slim Fit",
+        "hex": "#1E293B",
+        "swatch": "#1E293B",
+        "tone": "blue-dark",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-caramel",
+        "name": "Caramel / Tobacco Chinos",
+        "meta": "Slim Fit",
+        "hex": "#B45309",
+        "swatch": "#B45309",
+        "tone": "warm-brown",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-slate",
+        "name": "Washed Slate Blue",
+        "meta": "Slim Chinos",
+        "hex": "#64748B",
+        "swatch": "#64748B",
+        "tone": "blue-mid",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-beige",
+        "name": "Sand Beige Chinos",
+        "meta": "Classic Fit",
+        "hex": "#C8B392",
+        "swatch": "#C8B392",
+        "tone": "tan",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-stone",
+        "name": "Light Stone Chinos",
+        "meta": "Classic Fit",
+        "hex": "#E5D9C3",
+        "swatch": "#E5D9C3",
+        "tone": "light-neutral",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-brown-cord",
+        "name": "Dark Brown Cord",
+        "meta": "Corduroy • Fall",
+        "hex": "#5C3A21",
+        "swatch": "repeating-linear-gradient(90deg,#5C3A21 0 2px,#4A2D18 2px 4px)",
+        "tone": "warm-brown",
+        "fabric": "cord",
+        "owned": true
+      },
+      {
+        "id": "c-tan-cord",
+        "name": "Light Tan Cord",
+        "meta": "Corduroy • Fall",
+        "hex": "#C2A682",
+        "swatch": "repeating-linear-gradient(90deg,#C2A682 0 2px,#B0936E 2px 4px)",
+        "tone": "tan",
+        "fabric": "cord",
+        "owned": true
+      },
+      {
+        "id": "c-catskill",
+        "name": "Olive Chinos",
+        "meta": "Wishlist • Chino",
+        "hex": "#3F4E3C",
+        "swatch": "#3F4E3C",
+        "tone": "olive",
+        "fabric": "chino",
+        "owned": false
+      },
+      {
+        "id": "c-mushroom",
+        "name": "Mushroom Stone",
+        "meta": "Wishlist • Chino",
+        "hex": "#D6CEBE",
+        "swatch": "#D6CEBE",
+        "tone": "light-neutral",
+        "fabric": "chino",
+        "owned": false
+      }
+    ],
+    "jumper": [
+      {
+        "id": "j-none",
+        "name": "No Jumper",
+        "meta": "Shirt Solo",
+        "hex": "",
+        "swatch": "linear-gradient(135deg,#334155 48%,#1E293B 48%)",
+        "tone": "none",
+        "coverage": "none",
+        "bulky": false,
+        "warm": false,
+        "owned": true
+      },
+      {
+        "id": "j-navy",
+        "name": "Navy Crewneck",
+        "meta": "Merino Knit",
+        "hex": "#1E3A5F",
+        "swatch": "#1E3A5F",
+        "tone": "blue",
+        "coverage": "crew",
+        "bulky": false,
+        "warm": true,
+        "owned": true
+      },
+      {
+        "id": "j-brown",
+        "name": "Brown / Taupe Crew",
+        "meta": "Merino Knit",
+        "hex": "#78492A",
+        "swatch": "#78492A",
+        "tone": "brown",
+        "coverage": "crew",
+        "bulky": false,
+        "warm": true,
+        "owned": true
+      },
+      {
+        "id": "j-cream",
+        "name": "Cream Half-Zip",
+        "meta": "Ribbed Knit",
+        "hex": "#EDE8DC",
+        "swatch": "repeating-linear-gradient(90deg,#EDE8DC 0 2px,#E0D9C8 2px 4px)",
+        "tone": "cream",
+        "coverage": "halfzip",
+        "bulky": true,
+        "warm": true,
+        "owned": true
+      }
+    ],
+    "outer": [
+      {
+        "id": "o-none",
+        "name": "No Coat / Blazer",
+        "meta": "Indoor / Mild",
+        "hex": "",
+        "swatch": "linear-gradient(135deg,#334155 48%,#1E293B 48%)",
+        "type": "none",
+        "tone": "none",
+        "pattern": "solid",
+        "formality": "any",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-check-blazer",
+        "name": "Brown & Navy Check",
+        "meta": "Blazer • Smart",
+        "hex": "#5B4435",
+        "checkHex": "#1E293B",
+        "swatch": "repeating-linear-gradient(45deg,rgba(71,54,43,0.9) 0 4px,rgba(30,41,59,0.9) 4px 8px),repeating-linear-gradient(-45deg,#6B5140 0 4px,#1E293B 4px 8px)",
+        "type": "blazer",
+        "tone": "check",
+        "pattern": "patterned",
+        "formality": "smart",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-grey-blazer",
+        "name": "Light Grey Knit Blazer",
+        "meta": "Suede Patches",
+        "hex": "#94A3B8",
+        "swatch": "linear-gradient(135deg,#A3ADB8 0%,#8693A1 100%)",
+        "type": "blazer",
+        "tone": "grey",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-navy-coat",
+        "name": "Long Navy Wool Coat",
+        "meta": "Tailored Overcoat",
+        "hex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 0%,#141E30 100%)",
+        "type": "coat",
+        "tone": "blue",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-caramel-coat",
+        "name": "Long Caramel Overcoat",
+        "meta": "Wool • Cold",
+        "hex": "#B45309",
+        "swatch": "linear-gradient(135deg,#C25E0A 0%,#9A4707 100%)",
+        "type": "coat",
+        "tone": "caramel",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-navy-jacket",
+        "name": "Navy Short Jacket",
+        "meta": "Waist-Length",
+        "hex": "#334155",
+        "swatch": "#334155",
+        "type": "jacket",
+        "tone": "blue",
+        "pattern": "solid",
+        "formality": "casual",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-waxed-jacket",
+        "name": "Dark Brown Waxed Jacket",
+        "meta": "Rain / Cold",
+        "hex": "#4A321F",
+        "swatch": "linear-gradient(135deg,#523824 0%,#3A2617 100%)",
+        "type": "jacket",
+        "tone": "brown",
+        "pattern": "solid",
+        "formality": "casual",
+        "weather": "rain",
+        "owned": true
+      }
+    ],
+    "shoe": [
+      {
+        "id": "sh-stan",
+        "name": "White Leather Sneakers",
+        "meta": "Minimalist Low",
+        "hex": "#FFFFFF",
+        "accentHex": "#22C55E",
+        "swatch": "#FFFFFF",
+        "statement": false,
+        "weather": "dry",
+        "formality": "smart-casual",
+        "owned": true
+      },
+      {
+        "id": "sh-nb",
+        "name": "Navy / Grey Runners",
+        "meta": "Everyday Suede",
+        "hex": "#475569",
+        "accentHex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 50%,#94A3B8 50%)",
+        "statement": false,
+        "weather": "all",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-boat",
+        "name": "Dark Brown Boat Shoes",
+        "meta": "Classic Leather",
+        "hex": "#5C3A21",
+        "accentHex": "#8C532B",
+        "swatch": "linear-gradient(135deg,#6B4423 0%,#4A2E17 100%)",
+        "statement": false,
+        "weather": "dry",
+        "formality": "smart-casual",
+        "owned": true
+      },
+      {
+        "id": "sh-am1",
+        "name": "Royal Blue Retro Runners",
+        "meta": "Statement Pair",
+        "hex": "#2563EB",
+        "accentHex": "#FFFFFF",
+        "swatch": "linear-gradient(135deg,#2563EB 60%,#FFFFFF 60%)",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-blazer",
+        "name": "Splatter Low-Tops",
+        "meta": "Statement Pair",
+        "hex": "#E2E8F0",
+        "accentHex": "#EF4444",
+        "swatch": "radial-gradient(circle at 30% 35%,#EF4444 2px,transparent 3px),radial-gradient(circle at 70% 65%,#2563EB 2px,transparent 3px),#F1F5F9",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-am90",
+        "name": "Bold Multi Runners",
+        "meta": "Statement Pair",
+        "hex": "#D97706",
+        "accentHex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 35%,#D97706 35% 70%,#EA580C 70%)",
+        "statement": true,
+        "weather": "all",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-flyknit",
+        "name": "Neon Knit Runners",
+        "meta": "Statement Pair",
+        "hex": "#06B6D4",
+        "accentHex": "#A3E635",
+        "swatch": "linear-gradient(135deg,#06B6D4 60%,#A3E635 60%)",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      }
+    ],
+    "belt": [
+      {
+        "id": "b-smooth-brown",
+        "name": "Smooth Brown Leather",
+        "meta": "Silver Buckle",
+        "hex": "#7C4A27",
+        "buckleHex": "#E2E8F0",
+        "swatch": "linear-gradient(135deg,#8C532B 0%,#63391B 100%)",
+        "tone": "brown",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "b-braided-brown",
+        "name": "Dark Brown Braided",
+        "meta": "Everyday Leather",
+        "hex": "#5C3A21",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#5C3A21 0 3px,#452A16 3px 6px)",
+        "tone": "brown",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-chestnut",
+        "name": "Chestnut Braided",
+        "meta": "Warm Cognac",
+        "hex": "#A15C2F",
+        "buckleHex": "#FDE68A",
+        "swatch": "repeating-linear-gradient(45deg,#A15C2F 0 3px,#854822 3px 6px)",
+        "tone": "chestnut",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-navy-woven",
+        "name": "Dark Navy Woven",
+        "meta": "Fabric Belt",
+        "hex": "#1E293B",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#1E293B 0 3px,#2C3D55 3px 6px)",
+        "tone": "navy",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-cream-woven",
+        "name": "Cream Woven",
+        "meta": "Summer Fabric",
+        "hex": "#EDE8DC",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#EDE8DC 0 3px,#DDD6C5 3px 6px)",
+        "tone": "cream",
+        "formality": "casual",
+        "owned": true
+      }
+    ],
+    "watch": [
+      {
+        "id": "w-dress-blue",
+        "name": "Dress Watch (Blue Strap)",
+        "meta": "White Dial",
+        "hex": "#1D4ED8",
+        "swatch": "linear-gradient(135deg,#1D4ED8 45%,#F8FAFC 45%)",
+        "strap": "blue-leather",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "w-blue-steel",
+        "name": "Blue-Dial Steel Watch",
+        "meta": "Steel Bracelet",
+        "hex": "#CBD5E1",
+        "swatch": "linear-gradient(135deg,#CBD5E1 0%,#3B82F6 50%,#94A3B8 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      },
+      {
+        "id": "w-chrono",
+        "name": "Classic Chronograph",
+        "meta": "Steel Bracelet",
+        "hex": "#94A3B8",
+        "swatch": "linear-gradient(135deg,#CBD5E1 0%,#1E293B 50%,#94A3B8 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      },
+      {
+        "id": "w-sport",
+        "name": "Sport Steel Watch",
+        "meta": "Steel Bracelet",
+        "hex": "#E2E8F0",
+        "swatch": "linear-gradient(135deg,#E2E8F0 0%,#475569 50%,#CBD5E1 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "p1",
+      "name": "#1 Daily Core",
+      "sel": {
+        "shirt": "s-light-blue",
+        "trouser": "c-caramel",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-stan",
+        "belt": "b-braided-brown",
+        "watch": "w-chrono"
+      }
+    },
+    {
+      "id": "p2",
+      "name": "#2 Ivy Prep",
+      "sel": {
+        "shirt": "s-pink-stripe",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-boat",
+        "belt": "b-braided-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p3",
+      "name": "#3 Commuter",
+      "sel": {
+        "shirt": "s-green-stripe",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-nb",
+        "belt": "b-navy-woven",
+        "watch": "w-blue-steel"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "#4 Sneaker Hero",
+      "sel": {
+        "shirt": "s-white",
+        "trouser": "c-caramel",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-am1",
+        "belt": "b-braided-brown",
+        "watch": "w-blue-steel"
+      }
+    },
+    {
+      "id": "p7",
+      "name": "#7 Fall Cord",
+      "sel": {
+        "shirt": "s-white",
+        "trouser": "c-brown-cord",
+        "jumper": "j-navy",
+        "outer": "o-navy-coat",
+        "shoe": "sh-stan",
+        "belt": "b-braided-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p8",
+      "name": "#8 Cozy Cream",
+      "sel": {
+        "shirt": "s-light-blue",
+        "trouser": "c-brown-cord",
+        "jumper": "j-cream",
+        "outer": "o-navy-jacket",
+        "shoe": "sh-boat",
+        "belt": "b-braided-brown",
+        "watch": "w-chrono"
+      }
+    },
+    {
+      "id": "p9",
+      "name": "#9 Summit Check",
+      "sel": {
+        "shirt": "s-dress-white",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-check-blazer",
+        "shoe": "sh-stan",
+        "belt": "b-smooth-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p10",
+      "name": "#10 Grey & Cord",
+      "sel": {
+        "shirt": "s-dress-blue",
+        "trouser": "c-brown-cord",
+        "jumper": "j-none",
+        "outer": "o-grey-blazer",
+        "shoe": "sh-stan",
+        "belt": "b-smooth-brown",
+        "watch": "w-chrono"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "code": "R-01",
+      "title": "The One Statement Law",
+      "body": "Never pair loud statement sneakers with patterned striped shirts, smart dress twill, or blazers."
+    },
+    {
+      "code": "R-02",
+      "title": "The Value Contrast Law",
+      "body": "Avoid pairing Light Blue or Blue Stripe shirts with Washed Slate Blue chinos—similar blues without an exact match look like an accidental suit."
+    },
+    {
+      "code": "R-03",
+      "title": "The 2-Jumper Shortcut",
+      "body": "Crewnecks cover 90% of your shirt, so any shirt works underneath. Match the jumper to your trousers: Navy Crewneck over earth tones; Brown Crew over Deep Navy, Slate, or Light Tan Cord."
+    },
+    {
+      "code": "R-04",
+      "title": "Smart Blazers & Dress Twill",
+      "body": "Use White or Light Blue Dress Twill under blazers. Keep shirts solid under the Check Blazer, avoid bulky half-zips under blazers, and skip Light Stone chinos under the Grey Blazer."
+    },
+    {
+      "code": "R-05",
+      "title": "Belt & Watch Harmony",
+      "body": "Use Smooth Brown Leather (silver buckle) with blazers and dress twill. A blue-strap dress watch shines with navy anchors and clean shoes—use steel watches for all-brown or casual sneaker fits."
+    },
+    {
+      "code": "R-06",
+      "title": "Outerwear Contrast",
+      "body": "Never stack a Dark Brown Waxed Jacket on Dark Brown Corduroy or a Long Caramel Overcoat on Caramel/Tan trousers. Use a Navy Coat or Navy Jacket over brown/caramel bottoms."
+    }
+  ]
+};
+
+    const OCCASIONS = [
+      { id: "all", label: "All Modes" },
+      { id: "daily", label: "Daily Office" },
+      { id: "summit", label: "Client / Summit" },
+      { id: "cold", label: "Cold / Rain" },
+      { id: "casual", label: "Casual Friday" }
+    ];
+
+    let BASE_WARDROBE = JSON.parse(JSON.stringify(EMBEDDED_WARDROBE));
+    let WARDROBE = JSON.parse(JSON.stringify(EMBEDDED_WARDROBE));
+    let pendingPhotoDataUrl = null;
+    let audioCtx = null;
+
+    let state = {
+      sel: { ...EMBEDDED_WARDROBE.presets[0].sel },
+      locks: {},
+      occasion: "all",
+      ownedOnly: true,
+      activePreset: "p1",
+      closetFilterCat: "shirt",
+      sfxEnabled: false,
+      favorites: [],
+      history: [],
+      customItems: {},
+      hiddenIds: []
+    };
+
+    // 8-Bit Web Audio Synthesizer (zero audio files)
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "powerup" ? [523, 659, 784, 1046] : type === "clash" ? [196, 146] : [660];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.045, now + i * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.065);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.07);
+        });
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const fav = localStorage.getItem("wm_favs_v2");
+        const hist = localStorage.getItem("wm_hist_v2");
+        const custom = localStorage.getItem("wm_custom_closet_v2");
+        if (fav) state.favorites = JSON.parse(fav);
+        if (hist) state.history = JSON.parse(hist);
+        if (custom) {
+          const parsed = JSON.parse(custom);
+          state.customItems = parsed.customItems || {};
+          state.hiddenIds = parsed.hiddenIds || [];
+        }
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem("wm_favs_v2", JSON.stringify(state.favorites));
+        localStorage.setItem("wm_hist_v2", JSON.stringify(state.history));
+        localStorage.setItem("wm_custom_closet_v2", JSON.stringify({
+          customItems: state.customItems,
+          hiddenIds: state.hiddenIds
+        }));
+      } catch (e) {
+        showToast("STORAGE FULL");
+      }
+    }
+
+    function rebuildWardrobe() {
+      WARDROBE = JSON.parse(JSON.stringify(BASE_WARDROBE));
+      const hidden = new Set(state.hiddenIds);
+      WARDROBE.categories.forEach(c => {
+        const baseList = (WARDROBE.items[c.id] || []).filter(i => !hidden.has(i.id));
+        const added = state.customItems[c.id] || [];
+        WARDROBE.items[c.id] = [...added, ...baseList];
+        if (!WARDROBE.items[c.id].some(i => i.id === state.sel[c.id]) && WARDROBE.items[c.id].length) {
+          state.sel[c.id] = WARDROBE.items[c.id][0].id;
+        }
+      });
+    }
+
+    function outfitKey(sel) {
+      return WARDROBE.categories.map(c => sel[c.id] || "").join("|");
+    }
+
+    function getItem(cat, id) {
+      const list = WARDROBE.items[cat] || [];
+      return list.find(i => i.id === id) || list[0] || { id: "", name: "—", meta: "", hex: "#94A3B8", swatch: "#94A3B8" };
+    }
+
+    function itemHex(item, fallback = "#94A3B8") {
+      if (item && item.hex) return item.hex;
+      if (item && item.swatch && item.swatch.startsWith("#")) return item.swatch;
+      return fallback;
+    }
+
+    function swatchBgStyle(item) {
+      return item.photo ? `background-image:url('${item.photo}')` : `background:${item.swatch}`;
+    }
+
+    function scoreClass(score) {
+      return score >= 9 ? "score-ok" : score >= 7 ? "score-warn" : "score-bad";
+    }
+
+    // Live 16x20 8-Bit Pixel Character Renderer
+    function renderPixelAvatar() {
+      const shirt = getItem("shirt", state.sel.shirt);
+      const trouser = getItem("trouser", state.sel.trouser);
+      const jumper = getItem("jumper", state.sel.jumper);
+      const outer = getItem("outer", state.sel.outer);
+      const shoe = getItem("shoe", state.sel.shoe);
+      const belt = getItem("belt", state.sel.belt);
+      const watch = getItem("watch", state.sel.watch);
+
+      const shirtC = itemHex(shirt, "#FFFFFF");
+      const jumperC = jumper.tone !== "none" ? itemHex(jumper, "#1E3A5F") : "";
+      const torsoC = jumperC || shirtC;
+      const trouserC = itemHex(trouser, "#1E293B");
+      const shoeC = itemHex(shoe, "#FFFFFF");
+      const shoeAcc = shoe.accentHex || shoeC;
+      const beltC = itemHex(belt, "#5C3A21");
+      const buckleC = belt.buckleHex || "#CBD5E1";
+      const watchC = itemHex(watch, "#CBD5E1");
+      const hasOuter = outer.type && outer.type !== "none";
+      const outerC = hasOuter ? itemHex(outer, "#1E293B") : "";
+      const isLongCoat = outer.type === "coat";
+
+      // Stripe detail if shirt is striped & no jumper covers it
+      const stripePixels = (!jumperC && shirt.pattern === "striped")
+        ? `<rect x="6" y="7" width="1" height="4" fill="#FFFFFF" opacity="0.8"/>
+           <rect x="9" y="7" width="1" height="4" fill="#FFFFFF" opacity="0.8"/>`
+        : "";
+
+      // Outerwear lapels / sleeves / coat tails
+      let outerSvg = "";
+      if (hasOuter) {
+        outerSvg = `
+          <rect x="3" y="6" width="2" height="5" fill="${outerC}"/>
+          <rect x="11" y="6" width="2" height="5" fill="${outerC}"/>
+          <rect x="5" y="6" width="2" height="6" fill="${outerC}"/>
+          <rect x="9" y="6" width="2" height="6" fill="${outerC}"/>
+          ${outer.checkHex ? `<rect x="5" y="7" width="1" height="1" fill="${outer.checkHex}"/><rect x="10" y="8" width="1" height="1" fill="${outer.checkHex}"/><rect x="6" y="9" width="1" height="1" fill="${outer.checkHex}"/>` : ""}
+          ${isLongCoat ? `<rect x="4" y="12" width="2" height="4" fill="${outerC}"/><rect x="10" y="12" width="2" height="4" fill="${outerC}"/>` : ""}
+        `;
+      }
+
+      const svg = `<svg class="avatar-svg" viewBox="0 0 16 20" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hair & Head -->
+        <rect x="6" y="1" width="4" height="1" fill="#5C3A21"/>
+        <rect x="5" y="2" width="6" height="1" fill="#5C3A21"/>
+        <rect x="5" y="3" width="6" height="3" fill="#F5C8A5"/>
+        <rect x="6" y="4" width="1" height="1" fill="#0B0C14"/>
+        <rect x="9" y="4" width="1" height="1" fill="#0B0C14"/>
+
+        <!-- Base Shirt / Collar & Sleeves -->
+        <rect x="6" y="6" width="4" height="1" fill="${shirtC}"/>
+        <rect x="5" y="7" width="6" height="4" fill="${torsoC}"/>
+        <rect x="3" y="7" width="2" height="4" fill="${torsoC}"/>
+        <rect x="11" y="7" width="2" height="4" fill="${torsoC}"/>
+        ${stripePixels}
+
+        <!-- Hands & Wristwatch -->
+        <rect x="3" y="11" width="2" height="1" fill="#F5C8A5"/>
+        <rect x="11" y="11" width="2" height="1" fill="#F5C8A5"/>
+        <rect x="3" y="10" width="2" height="1" fill="${watchC}"/>
+
+        <!-- Belt & Buckle -->
+        <rect x="5" y="11" width="6" height="1" fill="${beltC}"/>
+        <rect x="7" y="11" width="2" height="1" fill="${buckleC}"/>
+
+        <!-- Trousers -->
+        <rect x="5" y="12" width="6" height="2" fill="${trouserC}"/>
+        <rect x="5" y="14" width="2.5" height="3" fill="${trouserC}"/>
+        <rect x="8.5" y="14" width="2.5" height="3" fill="${trouserC}"/>
+
+        <!-- Outerwear Overlay -->
+        ${outerSvg}
+
+        <!-- Shoes -->
+        <rect x="4" y="17" width="3.5" height="2" fill="${shoeC}"/>
+        <rect x="8.5" y="17" width="3.5" height="2" fill="${shoeC}"/>
+        <rect x="4" y="18" width="1" height="1" fill="${shoeAcc}"/>
+        <rect x="11" y="18" width="1" height="1" fill="${shoeAcc}"/>
+      </svg>`;
+
+      document.getElementById("avatar-stage").innerHTML = svg;
+    }
+
+    function evaluateOutfit(sel) {
+      const shirt = getItem("shirt", sel.shirt);
+      const trouser = getItem("trouser", sel.trouser);
+      const jumper = getItem("jumper", sel.jumper);
+      const outer = getItem("outer", sel.outer);
+      const shoe = getItem("shoe", sel.shoe);
+      const belt = getItem("belt", sel.belt);
+      const watch = getItem("watch", sel.watch);
+
+      let score = 10;
+      const issues = [];
+      const tags = [];
+      const tips = [];
+
+      const hasCrewneck = jumper.coverage === "crew";
+
+      if (!hasCrewneck) {
+        if ((shirt.color === "light-blue" || shirt.color === "blue-stripe") && trouser.tone === "blue-mid") {
+          score -= 5;
+          issues.push("Blue shirt clashes with Washed Slate Blue chinos.");
+          tags.push("Blue clash");
+        }
+        if ((shirt.color === "green-stripe" || shirt.color === "olive") && trouser.tone === "olive") {
+          score -= 6;
+          issues.push("Green shirt on Olive trousers is green overkill.");
+          tags.push("Green clash");
+        }
+        if ((shirt.color === "pink-stripe" || shirt.color === "pink") && trouser.tone === "warm-brown") {
+          score -= 5;
+          issues.push("Warm brown/caramel clashes with cool Pink.");
+          tags.push("Warm clash");
+        }
+        if (shirt.color === "white" && trouser.tone === "light-neutral") {
+          score -= 1;
+          tips.push("Light-on-light: ground with Boat Shoes or Navy/Grey Runners.");
+          tags.push("Low contrast");
+        }
+      } else {
+        tips.push("Crewneck covers shirt—shirt/trouser contrast buffered.");
+      }
+
+      if (jumper.tone === "blue" && (trouser.tone === "blue-dark" || trouser.tone === "blue-mid")) {
+        score -= 5;
+        issues.push("Blue Jumper on blue trousers—swap to Brown or Cream Half-Zip.");
+        tags.push("Blue-on-blue");
+      }
+      if ((jumper.tone === "brown" || jumper.tone === "warm-brown") && trouser.tone === "warm-brown") {
+        score -= 5;
+        issues.push("Brown Jumper is too close to Caramel/Brown Cord—use Blue/Navy.");
+        tags.push("Tone clash");
+      }
+      if ((jumper.tone === "cream" || jumper.tone === "white") && trouser.tone === "light-neutral") {
+        score -= 1;
+        tips.push("Light knit + light trouser: ground with Dark Brown Boat Shoes.");
+        tags.push("Light-on-light");
+      }
+
+      if (outer.type === "blazer") {
+        if (jumper.bulky) {
+          score -= 4;
+          issues.push("Ribbed Half-Zip is too bulky under a blazer.");
+          tags.push("Too bulky");
+        }
+        if (outer.pattern === "patterned" && shirt.pattern === "striped" && !hasCrewneck) {
+          score -= 4;
+          issues.push("Skip striped shirts under a patterned check blazer.");
+          tags.push("Pattern clash");
+        }
+        if (shoe.statement) {
+          score -= 3;
+          issues.push("Blazers need quiet shoes (White Sneakers or Boat Shoes).");
+          tags.push("Loud sneaker");
+        }
+      }
+      if (outer.tone === "grey" && trouser.tone === "light-neutral") {
+        score -= 4;
+        issues.push("Light neutral chinos wash out under the Light Grey Blazer.");
+        tags.push("Washed out");
+      }
+      if (outer.tone === "caramel" && (trouser.tone === "warm-brown" || trouser.tone === "tan")) {
+        score -= 5;
+        issues.push("Long Caramel Coat blends into Caramel/Tan trousers.");
+        tags.push("Same tone");
+      }
+      if ((outer.tone === "brown" || outer.tone === "warm-brown") && trouser.tone === "warm-brown") {
+        score -= 4;
+        issues.push("Dark Brown jacket on brown/caramel bottoms—use Blue coat.");
+        tags.push("Brown stack");
+      }
+      if ((outer.tone === "blue" || outer.tone === "blue-dark") && trouser.tone === "blue-dark" && jumper.tone === "blue") {
+        score -= 2;
+        tips.push("All-navy stack: break it up with Cream Half-Zip or Brown Jumper.");
+        tags.push("All-navy");
+      }
+
+      if (shoe.statement && shirt.pattern === "striped" && !hasCrewneck) {
+        score -= 3;
+        issues.push("One Statement Law: striped shirt + loud sneakers—pick quiet shoes.");
+        tags.push("Loud sneaker");
+      }
+      if (shirt.formality === "smart" && shoe.statement) {
+        score -= 3;
+        issues.push("Smart twill shirt clashes with loud sneakers—use White Sneakers or Boat Shoes.");
+        tags.push("Formality gap");
+      }
+
+      if (belt.tone === "cream" && trouser.fabric === "cord") {
+        score -= 3;
+        issues.push("Cream Woven belt is too summery for Corduroy.");
+        tags.push("Summer belt");
+      }
+      if (outer.type === "blazer" && belt.formality !== "smart" && belt.tone !== "brown" && belt.tone !== "warm-brown") {
+        score -= 2;
+        issues.push("Switch to Smooth Brown Leather (silver buckle) with a blazer.");
+        tags.push("Casual belt");
+      } else if (outer.type === "blazer" && belt.formality === "smart") {
+        tips.push("Smooth Brown (silver buckle) pairs cleanly with blazers & steel watches.");
+      }
+
+      const hasBlueAnchor = trouser.tone === "blue-dark" || trouser.tone === "blue-mid" || jumper.tone === "blue" || outer.tone === "blue" || outer.tone === "blue-dark" || outer.tone === "check" || shirt.color === "light-blue" || shirt.color === "blue-stripe" || belt.tone === "navy";
+      if (watch.strap === "blue-leather") {
+        if (shoe.statement) {
+          score -= 2;
+          issues.push("Blue leather dress watch is too dressy for loud sneakers.");
+          tags.push("Dressy watch");
+        } else if (!hasBlueAnchor) {
+          score -= 2;
+          issues.push("Blue watch strap has no blue anchor—swap to a steel watch.");
+          tags.push("No blue tie");
+        }
+      }
+
+      score = Math.max(2, Math.min(10, score));
+      const headline = issues.length ? issues[0] : (tips[0] || "Balanced contrast across all 7 slots.");
+      const reasonTag = tags[0] || "";
+      return { score, issues, tips, headline, reasonTag };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function itemMatchesOccasion(cat, item) {
+      if (state.occasion === "all") return true;
+      if (state.occasion === "daily") {
+        if (cat === "outer") return item.type !== "blazer" && item.weather !== "rain";
+        if (cat === "shoe") return !item.statement;
+        if (cat === "shirt") return item.formality !== "smart";
+      }
+      if (state.occasion === "summit") {
+        if (cat === "outer") return item.type === "blazer" || (item.tone === "blue" && item.type === "coat") || item.type === "none";
+        if (cat === "shoe") return !item.statement;
+        if (cat === "shirt") return item.pattern === "solid";
+        if (cat === "belt") return item.tone === "brown" || item.tone === "warm-brown";
+      }
+      if (state.occasion === "cold") {
+        if (cat === "outer") return item.weather === "cold" || item.weather === "rain";
+        if (cat === "jumper") return item.warm;
+      }
+      if (state.occasion === "casual") {
+        if (cat === "outer") return item.type !== "blazer";
+        if (cat === "shirt") return item.formality !== "smart";
+      }
+      return true;
+    }
+
+    function autoComplete() {
+      const cats = WARDROBE.categories.map(c => c.id);
+      const recentKeys = new Set(state.history.slice(0, 3).map(h => outfitKey(h.sel)));
+      const currentKey = outfitKey(state.sel);
+
+      const candidates = {};
+      cats.forEach(c => {
+        if (state.locks[c]) {
+          candidates[c] = [getItem(c, state.sel[c])];
+        } else {
+          let list = WARDROBE.items[c].filter(i => (!state.ownedOnly || i.owned) && itemMatchesOccasion(c, i));
+          if (!list.length) list = WARDROBE.items[c].filter(i => !state.ownedOnly || i.owned);
+          if (!list.length) list = WARDROBE.items[c];
+          candidates[c] = list;
+        }
+      });
+
+      let best = null;
+      let bestRank = -999;
+      let bestScore = 0;
+
+      for (let t = 0; t < 220; t++) {
+        const pick = {};
+        cats.forEach(c => {
+          const arr = candidates[c];
+          pick[c] = arr[Math.floor(Math.random() * arr.length)].id;
+        });
+        const res = evaluateOutfit(pick);
+        const key = outfitKey(pick);
+        let rank = res.score;
+        if (recentKeys.has(key)) rank -= 2.5;
+        if (key === currentKey) rank -= 1.5;
+
+        if (rank > bestRank) {
+          bestRank = rank;
+          bestScore = res.score;
+          best = pick;
+        }
+        if (bestRank >= 10 && t > 30) break;
+      }
+
+      if (best) {
+        state.sel = best;
+        state.activePreset = null;
+        playSfx("powerup");
+        renderAll({ centerSelected: true });
+        showToast("AUTO EQUIP " + bestScore + "/10");
+      }
+    }
+
+    function renderConsole() {
+      const res = evaluateOutfit(state.sel);
+      const badge = document.getElementById("score-badge");
+      badge.textContent = res.score + "/10";
+      badge.className = "score-readout " + scoreClass(res.score);
+
+      const ready = document.getElementById("ready-banner");
+      ready.textContent = res.score >= 9 ? "READY!" : res.score >= 7 ? "CAUTION!" : "CLASH!";
+      ready.className = "ready-banner " + (res.score >= 9 ? "ready-ok" : res.score >= 7 ? "ready-warn" : "ready-bad");
+
+      document.getElementById("verdict-text").textContent = res.headline;
+
+      const stack = document.getElementById("swatch-stack");
+      stack.innerHTML = WARDROBE.categories.map(cat => {
+        const it = getItem(cat.id, state.sel[cat.id]);
+        const locked = state.locks[cat.id];
+        return `<button type="button" class="seg-btn ${locked ? "is-locked" : ""}" data-scroll="${cat.id}" title="${cat.label}: ${it.name}">
+          <span class="seg-bar" style="${swatchBgStyle(it)}"></span>
+          <span class="seg-idx">${locked ? "PIN" : cat.num}</span>
+        </button>`;
+      }).join("");
+
+      renderPixelAvatar();
+    }
+
+    function renderFilters() {
+      const fbar = document.getElementById("filter-bar");
+      fbar.innerHTML = OCCASIONS.map(o =>
+        `<button type="button" class="rocker-pill ${state.occasion === o.id ? "active" : ""}" data-occ="${o.id}">${o.label}</button>`
+      ).join("") + `<button type="button" class="rocker-pill ${state.ownedOnly ? "active" : ""}" id="toggle-owned">${state.ownedOnly ? "Owned Only" : "Incl. To-Buy"}</button>`;
+
+      const pbar = document.getElementById("preset-bar");
+      pbar.innerHTML = WARDROBE.presets.map(p =>
+        `<button type="button" class="preset-chip ${state.activePreset === p.id ? "active" : ""}" data-preset="${p.id}">${p.name}</button>`
+      ).join("");
+    }
+
+    function renderRails(opts = {}) {
+      const wrap = document.getElementById("rails-wrap");
+      const prevScrolls = {};
+      wrap.querySelectorAll(".carousel[data-rail-cat]").forEach(el => {
+        prevScrolls[el.dataset.railCat] = el.scrollLeft;
+      });
+
+      wrap.innerHTML = WARDROBE.categories.map(cat => {
+        const list = WARDROBE.items[cat.id].filter(i => !state.ownedOnly || i.owned || i.id === state.sel[cat.id]);
+        const selIdx = Math.max(1, list.findIndex(i => i.id === state.sel[cat.id]) + 1);
+        const locked = !!state.locks[cat.id];
+
+        const cards = list.map(item => {
+          const isSel = state.sel[cat.id] === item.id;
+          const sim = evaluateOutfit({ ...state.sel, [cat.id]: item.id });
+          const fitClass = sim.score >= 9 ? "fit-ok" : sim.score >= 7 ? "fit-warn" : "fit-bad";
+          const occMatch = itemMatchesOccasion(cat.id, item);
+          const tagHtml = sim.score < 9 && sim.reasonTag
+            ? `<div class="clash-tag ${sim.score >= 7 ? "warn-tag" : ""}">! ${sim.reasonTag}</div>`
+            : "";
+
+          return `<button type="button" class="item-card ${isSel ? "selected" : ""} ${occMatch ? "" : "off-mode"}" data-cat="${cat.id}" data-id="${item.id}">
+            <div class="item-top">
+              <span class="swatch-well"><span class="swatch-box" style="${swatchBgStyle(item)}"></span></span>
+              <span class="fit-pill ${fitClass}">${sim.score}/10</span>
+            </div>
+            <div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-meta">${item.meta}${!item.owned ? ' <span class="to-buy-tag">BUY</span>' : ""}</div>
+              ${tagHtml}
+            </div>
+          </button>`;
+        }).join("");
+
+        return `<section class="rail-section" id="rail-${cat.id}">
+          <div class="rail-header">
+            <div class="rail-title"><span class="rail-num">${cat.num}</span> ${cat.label} <span class="rail-count">${selIdx}/${list.length}</span></div>
+            <button type="button" class="lock-btn ${locked ? "locked" : ""}" data-lock="${cat.id}">${locked ? "LOCKED" : "LOCK"}</button>
+          </div>
+          <div class="scroll-mask"><div class="carousel" data-rail-cat="${cat.id}">${cards}</div></div>
+        </section>`;
+      }).join("");
+
+      wrap.querySelectorAll(".carousel[data-rail-cat]").forEach(el => {
+        const cat = el.dataset.railCat;
+        if (opts.centerSelected) {
+          const active = el.querySelector(".item-card.selected");
+          if (active) {
+            const targetLeft = active.offsetLeft - (el.clientWidth / 2) + (active.clientWidth / 2);
+            el.scrollLeft = Math.max(0, targetLeft);
+          }
+        } else if (prevScrolls[cat] !== undefined) {
+          el.scrollLeft = prevScrolls[cat];
+        }
+      });
+    }
+
+    function swatchStripHtml(sel) {
+      return `<div class="mini-saved-bar">${WARDROBE.categories.map(c => {
+        const it = getItem(c.id, sel[c.id]);
+        return `<span style="${swatchBgStyle(it)}" title="${it.name}"></span>`;
+      }).join("")}</div>`;
+    }
+
+    function renderSaved() {
+      const el = document.getElementById("saved-content");
+      const favHtml = state.favorites.length
+        ? state.favorites.map((f, idx) => {
+            const names = ["shirt", "trouser", "jumper", "outer", "shoe"].map(c => getItem(c, f.sel[c]).name).join(" + ");
+            return `<div class="info-card">
+              <div class="info-card-head">
+                <span class="info-card-title"><span class="spec-code">F-0${idx + 1}</span> <span class="score-readout ${scoreClass(f.score)}" style="font-size:8px;padding:3px 5px;">${f.score}/10</span></span>
+                <div class="card-actions">
+                  <button type="button" class="icon-keycap" data-load-fav="${idx}">LOAD</button>
+                  <button type="button" class="hw-btn hw-btn-danger" data-del-fav="${idx}" title="Delete Saved Look">×</button>
+                </div>
+              </div>
+              ${swatchStripHtml(f.sel)}
+              <p>${names}</p>
+            </div>`;
+          }).join("")
+        : `<div class="info-card"><div class="info-card-title">No Saved Loadouts Yet</div><p style="margin-top:4px;">Tap <strong>+SAVE</strong> in the top HUD to store your favorite combinations.</p></div>`;
+
+      const histHtml = state.history.length
+        ? state.history.slice(0, 10).map((h, idx) => {
+            const names = ["shirt", "trouser", "jumper", "shoe"].map(c => getItem(c, h.sel[c]).name).join(" + ");
+            return `<div class="info-card">
+              <div class="info-card-head">
+                <span class="info-card-title">${h.date}</span>
+                <div class="card-actions">
+                  <span class="score-readout ${scoreClass(h.score)}" style="font-size:8px;padding:3px 5px;">${h.score}/10</span>
+                  <button type="button" class="icon-keycap" data-load-hist="${idx}">LOAD</button>
+                  <button type="button" class="hw-btn hw-btn-danger" data-del-hist="${idx}" title="Delete Log Entry">×</button>
+                </div>
+              </div>
+              ${swatchStripHtml(h.sel)}
+              <p>${names}</p>
+            </div>`;
+          }).join("")
+        : `<div class="info-card"><div class="info-card-title">No Wear Log Yet</div><p style="margin-top:4px;">Tap <strong>✓WORN</strong> to log today's outfit so AUTO avoids repeats.</p></div>`;
+
+      el.innerHTML = `
+        <div class="section-bar">
+          <span class="brand-label">SAVED (${state.favorites.length})</span>
+          ${state.favorites.length ? '<button type="button" class="hw-btn hw-btn-danger" id="btn-clear-favs">CLEAR</button>' : ""}
+        </div>
+        ${favHtml}
+        <div class="section-bar" style="margin-top:10px;">
+          <span class="brand-label">WEAR LOG (${state.history.length})</span>
+          ${state.history.length ? '<button type="button" class="hw-btn hw-btn-danger" id="btn-clear-hist">CLEAR</button>' : ""}
+        </div>
+        ${histHtml}`;
+    }
+
+    function renderCloset() {
+      const tabs = document.getElementById("closet-cat-filter");
+      tabs.innerHTML = WARDROBE.categories.map(c =>
+        `<button type="button" class="rocker-pill ${state.closetFilterCat === c.id ? "active" : ""}" data-closet-cat="${c.id}">${c.num} ${c.label}</button>`
+      ).join("");
+
+      const listEl = document.getElementById("closet-list");
+      const items = WARDROBE.items[state.closetFilterCat] || [];
+      listEl.innerHTML = items.map(it => {
+        const isCustom = it.id.startsWith("custom-");
+        return `<div class="closet-row">
+          <div class="closet-row-left">
+            <span class="swatch-well"><span class="swatch-box" style="${swatchBgStyle(it)}"></span></span>
+            <div style="min-width:0;">
+              <div class="item-name">${it.name} ${isCustom ? '<span class="spec-code">NEW</span>' : ""}</div>
+              <div class="item-meta">${it.meta}${!it.owned ? ' • To-Buy' : ''}</div>
+            </div>
+          </div>
+          <button type="button" class="hw-btn hw-btn-danger" data-remove-item="${it.id}" data-remove-cat="${state.closetFilterCat}" title="Remove item">×</button>
+        </div>`;
+      }).join("") || '<p>No items in this category.</p>';
+    }
+
+    function renderRules() {
+      document.getElementById("rules-content").innerHTML = WARDROBE.rules.map(r =>
+        `<div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title"><span class="spec-code">${r.code || "RULE"}</span> ${r.title}</span>
+          </div>
+          <p>${r.body}</p>
+        </div>`
+      ).join("");
+    }
+
+    function renderAll(opts = {}) {
+      renderConsole();
+      renderFilters();
+      renderRails(opts);
+      renderSaved();
+      renderCloset();
+      renderRules();
+    }
+
+    function rgbToTone(r, g, b) {
+      const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255;
+      const l = (max + min) / 2;
+      const d = max - min;
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      let h = 0;
+      if (d !== 0) {
+        if (max === r / 255) h = ((g - b) / 255 / d) % 6;
+        else if (max === g / 255) h = (b - r) / 255 / d + 2;
+        else h = (r - g) / 255 / d + 4;
+        h = Math.round(h * 60);
+        if (h < 0) h += 360;
+      }
+      if (l > 0.82) return "white";
+      if (s < 0.14) return l > 0.62 ? "tan" : "blue-mid";
+      if (h >= 195 && h <= 255) return l < 0.35 ? "blue-dark" : "light-blue";
+      if (h >= 70 && h <= 165) return "olive";
+      if (h >= 315 || h < 18) return l > 0.55 ? "pink" : "warm-brown";
+      if (h >= 18 && h < 55) return l < 0.48 ? "warm-brown" : "tan";
+      return "blue-mid";
+    }
+
+    document.getElementById("btn-sfx").addEventListener("click", (e) => {
+      state.sfxEnabled = !state.sfxEnabled;
+      e.currentTarget.textContent = state.sfxEnabled ? "SFX:ON" : "SFX:OFF";
+      e.currentTarget.classList.toggle("sfx-on", state.sfxEnabled);
+      if (state.sfxEnabled) playSfx("powerup");
+    });
+
+    document.getElementById("add-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 128;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          const data = ctx.getImageData(38, 38, 52, 52).data;
+          let r = 0, g = 0, b = 0, count = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
+          }
+          r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
+          const hex = "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+
+          pendingPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("add-color-input").value = hex;
+          document.getElementById("add-tone").value = rgbToTone(r, g, b);
+
+          const prev = document.getElementById("add-photo-preview");
+          prev.style.backgroundImage = `url('${pendingPhotoDataUrl}')`;
+          prev.textContent = "";
+          document.getElementById("btn-clear-photo").style.display = "inline-flex";
+          playSfx("blip");
+          showToast("COLOR " + hex.toUpperCase());
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btn-clear-photo").addEventListener("click", () => {
+      pendingPhotoDataUrl = null;
+      const prev = document.getElementById("add-photo-preview");
+      prev.style.backgroundImage = "";
+      prev.textContent = "NO IMG";
+      document.getElementById("add-photo-input").value = "";
+      document.getElementById("btn-clear-photo").style.display = "none";
+    });
+
+    document.getElementById("btn-add-item").addEventListener("click", () => {
+      const cat = document.getElementById("add-cat").value;
+      const name = document.getElementById("add-name").value.trim();
+      const meta = document.getElementById("add-meta").value.trim() || "Custom Item";
+      const hex = document.getElementById("add-color-input").value;
+      const tone = document.getElementById("add-tone").value;
+      const style = document.getElementById("add-style").value;
+      const formality = document.getElementById("add-formality").value;
+      const owned = document.getElementById("add-owned").value === "true";
+
+      if (!name) {
+        playSfx("clash");
+        showToast("ENTER ITEM NAME");
+        return;
+      }
+
+      const id = "custom-" + Date.now().toString(36);
+      const item = {
+        id,
+        name,
+        meta,
+        hex,
+        swatch: style === "striped" ? `repeating-linear-gradient(90deg,${hex} 0 3px,#FFFFFF 3px 6px)` : hex,
+        photo: pendingPhotoDataUrl || undefined,
+        tone,
+        color: tone === "pink" && style === "striped" ? "pink-stripe" : (tone === "olive" && style === "striped" ? "green-stripe" : tone),
+        pattern: style === "striped" ? "striped" : "solid",
+        statement: style === "statement",
+        formality,
+        owned,
+        type: cat === "outer" ? (formality === "smart" ? "blazer" : "jacket") : undefined,
+        weather: cat === "outer" ? (formality === "smart" ? "mild" : "cold") : "dry",
+        coverage: cat === "jumper" ? "crew" : undefined,
+        warm: cat === "jumper",
+        strap: cat === "watch" ? (formality === "smart" ? "blue-leather" : "steel") : undefined
+      };
+
+      if (!state.customItems[cat]) state.customItems[cat] = [];
+      state.customItems[cat].unshift(item);
+      rebuildWardrobe();
+      state.sel[cat] = id;
+      state.closetFilterCat = cat;
+      saveStorage();
+
+      document.getElementById("add-name").value = "";
+      document.getElementById("add-meta").value = "";
+      document.getElementById("btn-clear-photo").click();
+
+      playSfx("powerup");
+      renderAll({ centerSelected: true });
+      showToast("EQUIPPED " + name.toUpperCase());
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const json = JSON.stringify(WARDROBE, null, 2);
+      try {
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "wardrobe.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("EXPORTED JSON");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = json;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("COPIED JSON");
+      }
+    });
+
+    document.getElementById("import-json-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.items || !parsed.categories) throw new Error("Invalid format");
+          BASE_WARDROBE = parsed;
+          state.customItems = {};
+          state.hiddenIds = [];
+          rebuildWardrobe();
+          if (WARDROBE.presets && WARDROBE.presets.length) {
+            state.sel = { ...WARDROBE.presets[0].sel };
+          }
+          saveStorage();
+          playSfx("powerup");
+          renderAll({ centerSelected: true });
+          showToast("IMPORTED CLOSET");
+        } catch (err) {
+          playSfx("clash");
+          showToast("INVALID JSON");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-reset-closet").addEventListener("click", () => {
+      state.customItems = {};
+      state.hiddenIds = [];
+      rebuildWardrobe();
+      saveStorage();
+      renderAll({ centerSelected: true });
+      showToast("CLOSET RESET");
+    });
+
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest(".item-card");
+      if (card) {
+        state.sel[card.dataset.cat] = card.dataset.id;
+        state.activePreset = null;
+        const res = evaluateOutfit(state.sel);
+        playSfx(res.score < 7 ? "clash" : "blip");
+        renderAll();
+        return;
+      }
+
+      const lockBtn = e.target.closest("[data-lock]");
+      if (lockBtn) {
+        const c = lockBtn.dataset.lock;
+        state.locks[c] = !state.locks[c];
+        playSfx("blip");
+        renderAll();
+        return;
+      }
+
+      const scrollBtn = e.target.closest("[data-scroll]");
+      if (scrollBtn) {
+        document.querySelector('[data-tab="matcher"]').click();
+        const target = document.getElementById("rail-" + scrollBtn.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const occBtn = e.target.closest("[data-occ]");
+      if (occBtn) {
+        state.occasion = occBtn.dataset.occ;
+        playSfx("blip");
+        renderAll();
+        return;
+      }
+
+      if (e.target.id === "toggle-owned") {
+        state.ownedOnly = !state.ownedOnly;
+        playSfx("blip");
+        renderAll();
+        return;
+      }
+
+      const presetBtn = e.target.closest("[data-preset]");
+      if (presetBtn) {
+        const p = WARDROBE.presets.find(x => x.id === presetBtn.dataset.preset);
+        if (p) {
+          state.sel = { ...p.sel };
+          state.activePreset = p.id;
+          state.locks = {};
+          playSfx("powerup");
+          renderAll({ centerSelected: true });
+        }
+        return;
+      }
+
+      const closetCatBtn = e.target.closest("[data-closet-cat]");
+      if (closetCatBtn) {
+        state.closetFilterCat = closetCatBtn.dataset.closetCat;
+        renderCloset();
+        return;
+      }
+
+      const rmBtn = e.target.closest("[data-remove-item]");
+      if (rmBtn) {
+        const id = rmBtn.dataset.removeItem;
+        const cat = rmBtn.dataset.removeCat;
+        if ((WARDROBE.items[cat] || []).length <= 1) {
+          showToast("KEEP AT LEAST 1");
+          return;
+        }
+        if (id.startsWith("custom-")) {
+          state.customItems[cat] = (state.customItems[cat] || []).filter(i => i.id !== id);
+        } else {
+          state.hiddenIds.push(id);
+        }
+        rebuildWardrobe();
+        saveStorage();
+        renderAll();
+        showToast("ITEM REMOVED");
+        return;
+      }
+
+      const navBtn = e.target.closest(".nav-btn");
+      if (navBtn) {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        navBtn.classList.add("active");
+        const tab = navBtn.dataset.tab;
+        document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + tab).classList.add("active");
+        playSfx("blip");
+        return;
+      }
+
+      const favLoad = e.target.closest("[data-load-fav]");
+      if (favLoad) {
+        const fav = state.favorites[Number(favLoad.dataset.loadFav)];
+        if (fav) {
+          state.sel = { ...fav.sel };
+          state.activePreset = null;
+          document.querySelector('[data-tab="matcher"]').click();
+          playSfx("powerup");
+          renderAll({ centerSelected: true });
+          showToast("LOADOUT EQUIPPED");
+        }
+        return;
+      }
+
+      const histLoad = e.target.closest("[data-load-hist]");
+      if (histLoad) {
+        const h = state.history[Number(histLoad.dataset.loadHist)];
+        if (h) {
+          state.sel = { ...h.sel };
+          state.activePreset = null;
+          document.querySelector('[data-tab="matcher"]').click();
+          playSfx("powerup");
+          renderAll({ centerSelected: true });
+          showToast("LOADOUT EQUIPPED");
+        }
+        return;
+      }
+
+      const delFav = e.target.closest("[data-del-fav]");
+      if (delFav) {
+        state.favorites.splice(Number(delFav.dataset.delFav), 1);
+        saveStorage();
+        renderSaved();
+        showToast("DELETED");
+        return;
+      }
+
+      const delHist = e.target.closest("[data-del-hist]");
+      if (delHist) {
+        state.history.splice(Number(delHist.dataset.delHist), 1);
+        saveStorage();
+        renderSaved();
+        showToast("DELETED");
+        return;
+      }
+
+      if (e.target.id === "btn-clear-favs") {
+        state.favorites = [];
+        saveStorage();
+        renderSaved();
+        showToast("CLEARED SAVED");
+        return;
+      }
+
+      if (e.target.id === "btn-clear-hist") {
+        state.history = [];
+        saveStorage();
+        renderSaved();
+        showToast("CLEARED LOG");
+      }
+    });
+
+    document.getElementById("btn-autocomplete").addEventListener("click", autoComplete);
+
+    document.getElementById("btn-save-fav").addEventListener("click", () => {
+      const key = outfitKey(state.sel);
+      if (state.favorites.some(f => outfitKey(f.sel) === key)) {
+        showToast("ALREADY SAVED");
+        return;
+      }
+      const res = evaluateOutfit(state.sel);
+      state.favorites.unshift({ sel: { ...state.sel }, score: res.score });
+      state.favorites = state.favorites.slice(0, 15);
+      saveStorage();
+      renderSaved();
+      playSfx("powerup");
+      showToast("SAVED LOADOUT");
+    });
+
+    document.getElementById("btn-mark-worn").addEventListener("click", () => {
+      const res = evaluateOutfit(state.sel);
+      const today = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      const key = outfitKey(state.sel);
+      if (state.history.length && state.history[0].date === today && outfitKey(state.history[0].sel) === key) {
+        showToast("ALREADY LOGGED");
+        return;
+      }
+      state.history.unshift({ date: today, sel: { ...state.sel }, score: res.score });
+      state.history = state.history.slice(0, 14);
+      saveStorage();
+      renderSaved();
+      playSfx("blip");
+      showToast("LOGGED " + today.toUpperCase());
+    });
+
+    async function init() {
+      loadStorage();
+      try {
+        if (location.protocol.startsWith("http")) {
+          const resp = await fetch("./wardrobe.json", { cache: "no-store" });
+          if (resp.ok) {
+            BASE_WARDROBE = await resp.json();
+            document.getElementById("app-title").textContent = (BASE_WARDROBE.meta && BASE_WARDROBE.meta.title) || "WARDROBE QUEST";
+            if (BASE_WARDROBE.presets && BASE_WARDROBE.presets.length) {
+              state.sel = { ...BASE_WARDROBE.presets[0].sel };
+              state.activePreset = BASE_WARDROBE.presets[0].id;
+            }
+          }
+        }
+      } catch (e) {}
+      rebuildWardrobe();
+      renderAll({ centerSelected: true });
+    }
+
+    init();
+  </script>
+</body>
+</html>

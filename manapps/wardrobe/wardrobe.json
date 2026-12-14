@@ -1,0 +1,685 @@
+{
+  "meta": {
+    "title": "WARDROBE QUEST"
+  },
+  "categories": [
+    {
+      "id": "shirt",
+      "num": "01",
+      "label": "Shirt"
+    },
+    {
+      "id": "trouser",
+      "num": "02",
+      "label": "Trouser"
+    },
+    {
+      "id": "jumper",
+      "num": "03",
+      "label": "Jumper"
+    },
+    {
+      "id": "outer",
+      "num": "04",
+      "label": "Blazer / Coat"
+    },
+    {
+      "id": "shoe",
+      "num": "05",
+      "label": "Footwear"
+    },
+    {
+      "id": "belt",
+      "num": "06",
+      "label": "Belt"
+    },
+    {
+      "id": "watch",
+      "num": "07",
+      "label": "Watch"
+    }
+  ],
+  "items": {
+    "shirt": [
+      {
+        "id": "s-white",
+        "name": "Solid White OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#FFFFFF",
+        "swatch": "#FFFFFF",
+        "color": "white",
+        "pattern": "solid",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-light-blue",
+        "name": "Solid Light Blue OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#93C5FD",
+        "swatch": "#93C5FD",
+        "color": "light-blue",
+        "pattern": "solid",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-blue-stripe",
+        "name": "Blue Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#60A5FA",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#60A5FA 0 3px,#FFFFFF 3px 6px)",
+        "color": "blue-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-green-stripe",
+        "name": "Green Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#34D399",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#34D399 0 3px,#FFFFFF 3px 6px)",
+        "color": "green-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-pink-stripe",
+        "name": "Pink Stripe OCBD",
+        "meta": "Classic Oxford",
+        "hex": "#F472B6",
+        "stripeHex": "#FFFFFF",
+        "swatch": "repeating-linear-gradient(90deg,#F472B6 0 3px,#FFFFFF 3px 6px)",
+        "color": "pink-stripe",
+        "pattern": "striped",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "s-dress-white",
+        "name": "White Dress Twill",
+        "meta": "Smart Collar",
+        "hex": "#F8FAFC",
+        "swatch": "linear-gradient(135deg,#FFFFFF 0%,#F1F5F9 100%)",
+        "color": "white",
+        "pattern": "solid",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "s-dress-blue",
+        "name": "Light Blue Dress Twill",
+        "meta": "Smart Collar",
+        "hex": "#BAE6FD",
+        "swatch": "linear-gradient(135deg,#CFE8FF 0%,#93C5FD 100%)",
+        "color": "light-blue",
+        "pattern": "solid",
+        "formality": "smart",
+        "owned": true
+      }
+    ],
+    "trouser": [
+      {
+        "id": "c-navy",
+        "name": "Deep Navy Chinos",
+        "meta": "Slim Fit",
+        "hex": "#1E293B",
+        "swatch": "#1E293B",
+        "tone": "blue-dark",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-caramel",
+        "name": "Caramel / Tobacco Chinos",
+        "meta": "Slim Fit",
+        "hex": "#B45309",
+        "swatch": "#B45309",
+        "tone": "warm-brown",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-slate",
+        "name": "Washed Slate Blue",
+        "meta": "Slim Chinos",
+        "hex": "#64748B",
+        "swatch": "#64748B",
+        "tone": "blue-mid",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-beige",
+        "name": "Sand Beige Chinos",
+        "meta": "Classic Fit",
+        "hex": "#C8B392",
+        "swatch": "#C8B392",
+        "tone": "tan",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-stone",
+        "name": "Light Stone Chinos",
+        "meta": "Classic Fit",
+        "hex": "#E5D9C3",
+        "swatch": "#E5D9C3",
+        "tone": "light-neutral",
+        "fabric": "chino",
+        "owned": true
+      },
+      {
+        "id": "c-brown-cord",
+        "name": "Dark Brown Cord",
+        "meta": "Corduroy • Fall",
+        "hex": "#5C3A21",
+        "swatch": "repeating-linear-gradient(90deg,#5C3A21 0 2px,#4A2D18 2px 4px)",
+        "tone": "warm-brown",
+        "fabric": "cord",
+        "owned": true
+      },
+      {
+        "id": "c-tan-cord",
+        "name": "Light Tan Cord",
+        "meta": "Corduroy • Fall",
+        "hex": "#C2A682",
+        "swatch": "repeating-linear-gradient(90deg,#C2A682 0 2px,#B0936E 2px 4px)",
+        "tone": "tan",
+        "fabric": "cord",
+        "owned": true
+      },
+      {
+        "id": "c-catskill",
+        "name": "Olive Chinos",
+        "meta": "Wishlist • Chino",
+        "hex": "#3F4E3C",
+        "swatch": "#3F4E3C",
+        "tone": "olive",
+        "fabric": "chino",
+        "owned": false
+      },
+      {
+        "id": "c-mushroom",
+        "name": "Mushroom Stone",
+        "meta": "Wishlist • Chino",
+        "hex": "#D6CEBE",
+        "swatch": "#D6CEBE",
+        "tone": "light-neutral",
+        "fabric": "chino",
+        "owned": false
+      }
+    ],
+    "jumper": [
+      {
+        "id": "j-none",
+        "name": "No Jumper",
+        "meta": "Shirt Solo",
+        "hex": "",
+        "swatch": "linear-gradient(135deg,#334155 48%,#1E293B 48%)",
+        "tone": "none",
+        "coverage": "none",
+        "bulky": false,
+        "warm": false,
+        "owned": true
+      },
+      {
+        "id": "j-navy",
+        "name": "Navy Crewneck",
+        "meta": "Merino Knit",
+        "hex": "#1E3A5F",
+        "swatch": "#1E3A5F",
+        "tone": "blue",
+        "coverage": "crew",
+        "bulky": false,
+        "warm": true,
+        "owned": true
+      },
+      {
+        "id": "j-brown",
+        "name": "Brown / Taupe Crew",
+        "meta": "Merino Knit",
+        "hex": "#78492A",
+        "swatch": "#78492A",
+        "tone": "brown",
+        "coverage": "crew",
+        "bulky": false,
+        "warm": true,
+        "owned": true
+      },
+      {
+        "id": "j-cream",
+        "name": "Cream Half-Zip",
+        "meta": "Ribbed Knit",
+        "hex": "#EDE8DC",
+        "swatch": "repeating-linear-gradient(90deg,#EDE8DC 0 2px,#E0D9C8 2px 4px)",
+        "tone": "cream",
+        "coverage": "halfzip",
+        "bulky": true,
+        "warm": true,
+        "owned": true
+      }
+    ],
+    "outer": [
+      {
+        "id": "o-none",
+        "name": "No Coat / Blazer",
+        "meta": "Indoor / Mild",
+        "hex": "",
+        "swatch": "linear-gradient(135deg,#334155 48%,#1E293B 48%)",
+        "type": "none",
+        "tone": "none",
+        "pattern": "solid",
+        "formality": "any",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-check-blazer",
+        "name": "Brown & Navy Check",
+        "meta": "Blazer • Smart",
+        "hex": "#5B4435",
+        "checkHex": "#1E293B",
+        "swatch": "repeating-linear-gradient(45deg,rgba(71,54,43,0.9) 0 4px,rgba(30,41,59,0.9) 4px 8px),repeating-linear-gradient(-45deg,#6B5140 0 4px,#1E293B 4px 8px)",
+        "type": "blazer",
+        "tone": "check",
+        "pattern": "patterned",
+        "formality": "smart",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-grey-blazer",
+        "name": "Light Grey Knit Blazer",
+        "meta": "Suede Patches",
+        "hex": "#94A3B8",
+        "swatch": "linear-gradient(135deg,#A3ADB8 0%,#8693A1 100%)",
+        "type": "blazer",
+        "tone": "grey",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "mild",
+        "owned": true
+      },
+      {
+        "id": "o-navy-coat",
+        "name": "Long Navy Wool Coat",
+        "meta": "Tailored Overcoat",
+        "hex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 0%,#141E30 100%)",
+        "type": "coat",
+        "tone": "blue",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-caramel-coat",
+        "name": "Long Caramel Overcoat",
+        "meta": "Wool • Cold",
+        "hex": "#B45309",
+        "swatch": "linear-gradient(135deg,#C25E0A 0%,#9A4707 100%)",
+        "type": "coat",
+        "tone": "caramel",
+        "pattern": "solid",
+        "formality": "smart",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-navy-jacket",
+        "name": "Navy Short Jacket",
+        "meta": "Waist-Length",
+        "hex": "#334155",
+        "swatch": "#334155",
+        "type": "jacket",
+        "tone": "blue",
+        "pattern": "solid",
+        "formality": "casual",
+        "weather": "cold",
+        "owned": true
+      },
+      {
+        "id": "o-waxed-jacket",
+        "name": "Dark Brown Waxed Jacket",
+        "meta": "Rain / Cold",
+        "hex": "#4A321F",
+        "swatch": "linear-gradient(135deg,#523824 0%,#3A2617 100%)",
+        "type": "jacket",
+        "tone": "brown",
+        "pattern": "solid",
+        "formality": "casual",
+        "weather": "rain",
+        "owned": true
+      }
+    ],
+    "shoe": [
+      {
+        "id": "sh-stan",
+        "name": "White Leather Sneakers",
+        "meta": "Minimalist Low",
+        "hex": "#FFFFFF",
+        "accentHex": "#22C55E",
+        "swatch": "#FFFFFF",
+        "statement": false,
+        "weather": "dry",
+        "formality": "smart-casual",
+        "owned": true
+      },
+      {
+        "id": "sh-nb",
+        "name": "Navy / Grey Runners",
+        "meta": "Everyday Suede",
+        "hex": "#475569",
+        "accentHex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 50%,#94A3B8 50%)",
+        "statement": false,
+        "weather": "all",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-boat",
+        "name": "Dark Brown Boat Shoes",
+        "meta": "Classic Leather",
+        "hex": "#5C3A21",
+        "accentHex": "#8C532B",
+        "swatch": "linear-gradient(135deg,#6B4423 0%,#4A2E17 100%)",
+        "statement": false,
+        "weather": "dry",
+        "formality": "smart-casual",
+        "owned": true
+      },
+      {
+        "id": "sh-am1",
+        "name": "Royal Blue Retro Runners",
+        "meta": "Statement Pair",
+        "hex": "#2563EB",
+        "accentHex": "#FFFFFF",
+        "swatch": "linear-gradient(135deg,#2563EB 60%,#FFFFFF 60%)",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-blazer",
+        "name": "Splatter Low-Tops",
+        "meta": "Statement Pair",
+        "hex": "#E2E8F0",
+        "accentHex": "#EF4444",
+        "swatch": "radial-gradient(circle at 30% 35%,#EF4444 2px,transparent 3px),radial-gradient(circle at 70% 65%,#2563EB 2px,transparent 3px),#F1F5F9",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-am90",
+        "name": "Bold Multi Runners",
+        "meta": "Statement Pair",
+        "hex": "#D97706",
+        "accentHex": "#1E293B",
+        "swatch": "linear-gradient(135deg,#1E293B 35%,#D97706 35% 70%,#EA580C 70%)",
+        "statement": true,
+        "weather": "all",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "sh-flyknit",
+        "name": "Neon Knit Runners",
+        "meta": "Statement Pair",
+        "hex": "#06B6D4",
+        "accentHex": "#A3E635",
+        "swatch": "linear-gradient(135deg,#06B6D4 60%,#A3E635 60%)",
+        "statement": true,
+        "weather": "dry",
+        "formality": "casual",
+        "owned": true
+      }
+    ],
+    "belt": [
+      {
+        "id": "b-smooth-brown",
+        "name": "Smooth Brown Leather",
+        "meta": "Silver Buckle",
+        "hex": "#7C4A27",
+        "buckleHex": "#E2E8F0",
+        "swatch": "linear-gradient(135deg,#8C532B 0%,#63391B 100%)",
+        "tone": "brown",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "b-braided-brown",
+        "name": "Dark Brown Braided",
+        "meta": "Everyday Leather",
+        "hex": "#5C3A21",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#5C3A21 0 3px,#452A16 3px 6px)",
+        "tone": "brown",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-chestnut",
+        "name": "Chestnut Braided",
+        "meta": "Warm Cognac",
+        "hex": "#A15C2F",
+        "buckleHex": "#FDE68A",
+        "swatch": "repeating-linear-gradient(45deg,#A15C2F 0 3px,#854822 3px 6px)",
+        "tone": "chestnut",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-navy-woven",
+        "name": "Dark Navy Woven",
+        "meta": "Fabric Belt",
+        "hex": "#1E293B",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#1E293B 0 3px,#2C3D55 3px 6px)",
+        "tone": "navy",
+        "formality": "casual",
+        "owned": true
+      },
+      {
+        "id": "b-cream-woven",
+        "name": "Cream Woven",
+        "meta": "Summer Fabric",
+        "hex": "#EDE8DC",
+        "buckleHex": "#CBD5E1",
+        "swatch": "repeating-linear-gradient(45deg,#EDE8DC 0 3px,#DDD6C5 3px 6px)",
+        "tone": "cream",
+        "formality": "casual",
+        "owned": true
+      }
+    ],
+    "watch": [
+      {
+        "id": "w-dress-blue",
+        "name": "Dress Watch (Blue Strap)",
+        "meta": "White Dial",
+        "hex": "#1D4ED8",
+        "swatch": "linear-gradient(135deg,#1D4ED8 45%,#F8FAFC 45%)",
+        "strap": "blue-leather",
+        "formality": "smart",
+        "owned": true
+      },
+      {
+        "id": "w-blue-steel",
+        "name": "Blue-Dial Steel Watch",
+        "meta": "Steel Bracelet",
+        "hex": "#CBD5E1",
+        "swatch": "linear-gradient(135deg,#CBD5E1 0%,#3B82F6 50%,#94A3B8 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      },
+      {
+        "id": "w-chrono",
+        "name": "Classic Chronograph",
+        "meta": "Steel Bracelet",
+        "hex": "#94A3B8",
+        "swatch": "linear-gradient(135deg,#CBD5E1 0%,#1E293B 50%,#94A3B8 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      },
+      {
+        "id": "w-sport",
+        "name": "Sport Steel Watch",
+        "meta": "Steel Bracelet",
+        "hex": "#E2E8F0",
+        "swatch": "linear-gradient(135deg,#E2E8F0 0%,#475569 50%,#CBD5E1 100%)",
+        "strap": "steel",
+        "formality": "any",
+        "owned": true
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "p1",
+      "name": "#1 Daily Core",
+      "sel": {
+        "shirt": "s-light-blue",
+        "trouser": "c-caramel",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-stan",
+        "belt": "b-braided-brown",
+        "watch": "w-chrono"
+      }
+    },
+    {
+      "id": "p2",
+      "name": "#2 Ivy Prep",
+      "sel": {
+        "shirt": "s-pink-stripe",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-boat",
+        "belt": "b-braided-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p3",
+      "name": "#3 Commuter",
+      "sel": {
+        "shirt": "s-green-stripe",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-nb",
+        "belt": "b-navy-woven",
+        "watch": "w-blue-steel"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "#4 Sneaker Hero",
+      "sel": {
+        "shirt": "s-white",
+        "trouser": "c-caramel",
+        "jumper": "j-none",
+        "outer": "o-none",
+        "shoe": "sh-am1",
+        "belt": "b-braided-brown",
+        "watch": "w-blue-steel"
+      }
+    },
+    {
+      "id": "p7",
+      "name": "#7 Fall Cord",
+      "sel": {
+        "shirt": "s-white",
+        "trouser": "c-brown-cord",
+        "jumper": "j-navy",
+        "outer": "o-navy-coat",
+        "shoe": "sh-stan",
+        "belt": "b-braided-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p8",
+      "name": "#8 Cozy Cream",
+      "sel": {
+        "shirt": "s-light-blue",
+        "trouser": "c-brown-cord",
+        "jumper": "j-cream",
+        "outer": "o-navy-jacket",
+        "shoe": "sh-boat",
+        "belt": "b-braided-brown",
+        "watch": "w-chrono"
+      }
+    },
+    {
+      "id": "p9",
+      "name": "#9 Summit Check",
+      "sel": {
+        "shirt": "s-dress-white",
+        "trouser": "c-navy",
+        "jumper": "j-none",
+        "outer": "o-check-blazer",
+        "shoe": "sh-stan",
+        "belt": "b-smooth-brown",
+        "watch": "w-dress-blue"
+      }
+    },
+    {
+      "id": "p10",
+      "name": "#10 Grey & Cord",
+      "sel": {
+        "shirt": "s-dress-blue",
+        "trouser": "c-brown-cord",
+        "jumper": "j-none",
+        "outer": "o-grey-blazer",
+        "shoe": "sh-stan",
+        "belt": "b-smooth-brown",
+        "watch": "w-chrono"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "code": "R-01",
+      "title": "The One Statement Law",
+      "body": "Never pair loud statement sneakers with patterned striped shirts, smart dress twill, or blazers."
+    },
+    {
+      "code": "R-02",
+      "title": "The Value Contrast Law",
+      "body": "Avoid pairing Light Blue or Blue Stripe shirts with Washed Slate Blue chinos—similar blues without an exact match look like an accidental suit."
+    },
+    {
+      "code": "R-03",
+      "title": "The 2-Jumper Shortcut",
+      "body": "Crewnecks cover 90% of your shirt, so any shirt works underneath. Match the jumper to your trousers: Navy Crewneck over earth tones; Brown Crew over Deep Navy, Slate, or Light Tan Cord."
+    },
+    {
+      "code": "R-04",
+      "title": "Smart Blazers & Dress Twill",
+      "body": "Use White or Light Blue Dress Twill under blazers. Keep shirts solid under the Check Blazer, avoid bulky half-zips under blazers, and skip Light Stone chinos under the Grey Blazer."
+    },
+    {
+      "code": "R-05",
+      "title": "Belt & Watch Harmony",
+      "body": "Use Smooth Brown Leather (silver buckle) with blazers and dress twill. A blue-strap dress watch shines with navy anchors and clean shoes—use steel watches for all-brown or casual sneaker fits."
+    },
+    {
+      "code": "R-06",
+      "title": "Outerwear Contrast",
+      "body": "Never stack a Dark Brown Waxed Jacket on Dark Brown Corduroy or a Long Caramel Overcoat on Caramel/Tan trousers. Use a Navy Coat or Navy Jacket over brown/caramel bottoms."
+    }
+  ]
+}
