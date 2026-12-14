@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0C14">
+  <link rel="icon" type="image/png" href="./icon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <title>ABONEHEAD.COM // 8-BIT ARCADE &amp; MANAPPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0C14;
+      --panel: #131629;
+      --card: #1A1E38;
+      --card-hover: #22274A;
+      --cobalt: #2121DE;
+      --cobalt-bright: #4D5BFF;
+      --gold: #FFD93D;
+      --emerald: #00E5A3;
+      --red: #FF4D6D;
+      --cyan: #38BDF8;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --pixel: 'Press Start 2P', monospace;
+      --mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(33, 33, 222, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(56, 189, 248, 0.10), transparent 45%);
+    }
+
+    /* Top Arcade HUD */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 12, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--cobalt);
+      box-shadow: 0 4px 0 rgba(33, 33, 222, 0.35);
+    }
+
+    .hud-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-family: var(--pixel);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 2px 2px 0 #7C2D12;
+      padding: 4px 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      display: inline-block;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      font-family: var(--pixel);
+      font-size: 9px;
+      padding: 7px 10px;
+      background: var(--panel);
+      color: var(--gold);
+      border: 2px solid var(--cobalt);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .hud-pill:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .hud-pill:active { transform: translateY(1px); }
+    .hud-pill.sfx-on { color: var(--emerald); border-color: var(--emerald); }
+
+    /* Main Container */
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border: 3px solid var(--cobalt);
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px rgba(77, 91, 255, 0.45), 0 18px 40px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      background: #0F1224;
+      margin-bottom: 22px;
+    }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 240px;
+      max-height: 410px;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .hero-scanlines {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11, 12, 20, 0.25) 0%, rgba(11, 12, 20, 0.55) 55%, rgba(11, 12, 20, 0.96) 100%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 22px 20px;
+      gap: 10px;
+    }
+
+    .hero-kicker {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .hero-title {
+      font-family: var(--pixel);
+      font-size: clamp(20px, 4.2vw, 38px);
+      color: var(--gold);
+      line-height: 1.25;
+      text-shadow: 4px 4px 0 #1E1B4B, 6px 6px 0 #000;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #E2E8F0;
+      max-width: 620px;
+      line-height: 1.5;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Pixel Buttons */
+    .btn {
+      font-family: var(--pixel);
+      font-size: 10px;
+      padding: 11px 16px;
+      border: 2px solid var(--gold);
+      background: var(--gold);
+      color: #0B0C14;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 3px 3px 0 #7C2D12;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(1.06); transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #7C2D12; }
+
+    .btn-secondary {
+      background: rgba(19, 22, 41, 0.92);
+      color: var(--text);
+      border-color: var(--cyan);
+      box-shadow: 3px 3px 0 #0E7490;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #06281E;
+      border-color: var(--emerald);
+      box-shadow: 3px 3px 0 #065F46;
+    }
+
+    /* Stage Nav Tabs */
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .stage-tab {
+      font-family: var(--pixel);
+      font-size: clamp(8px, 1.5vw, 11px);
+      padding: 13px 10px;
+      background: var(--panel);
+      color: var(--muted);
+      border: 2px solid var(--cobalt);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab:hover { color: var(--text); border-color: var(--cobalt-bright); }
+    .stage-tab.active {
+      background: var(--cobalt);
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(33, 33, 222, 0.55);
+    }
+
+    /* Stage Panels */
+    .stage-panel { display: none; }
+    .stage-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--pixel);
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    .section-badge {
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 5px 8px;
+      background: rgba(0, 229, 163, 0.12);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+    }
+
+    /* Cartridge Grid */
+    .cartridge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .cartridge {
+      background: var(--card);
+      border: 3px solid var(--cobalt);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cartridge:hover {
+      border-color: var(--cobalt-bright);
+      transform: translateY(-2px);
+    }
+
+    .cartridge.featured {
+      border-color: var(--emerald);
+      box-shadow: 0 0 22px rgba(0, 229, 163, 0.14), 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .cart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-slot {
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .pill {
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 4px 7px;
+      border: 1px solid currentColor;
+    }
+
+    .pill-live { color: var(--emerald); background: rgba(0, 229, 163, 0.12); }
+    .pill-soon { color: var(--gold); background: rgba(255, 217, 61, 0.12); }
+    .pill-coin { color: var(--cyan); background: rgba(56, 189, 248, 0.12); }
+
+    .cart-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--bg);
+      border: 2px solid var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cart-name {
+      font-family: var(--pixel);
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .cart-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* Vote List inside Cartridge 02 */
+    .vote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vote-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid rgba(77, 91, 255, 0.45);
+      font-size: 12px;
+    }
+
+    .vote-btn {
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 6px 8px;
+      background: var(--bg);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vote-btn.voted {
+      background: var(--gold);
+      color: #0B0C14;
+    }
+
+    /* Street Art & About Cards */
+    .arcade-box {
+      background: var(--panel);
+      border: 3px solid var(--cobalt);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--bg);
+      border: 2px solid var(--cobalt-bright);
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 64%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--emerald) 0px,
+        var(--emerald) 10px,
+        #059669 10px,
+        #059669 14px
+      );
+      transition: width 0.3s ease;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 2px solid var(--cobalt);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--pixel);
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Embedded Public Wardrobe Quest Cabinet */
+    .wq-cabinet {
+      display: none;
+      background: var(--panel);
+      border: 3px solid var(--emerald);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 28px rgba(0, 229, 163, 0.16);
+    }
+
+    .wq-cabinet.open { display: block; animation: fadeIn 0.2s ease; }
+
+    .wq-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--cobalt);
+    }
+
+    .wq-hud {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--cobalt);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .wq-avatar-box {
+      width: 100px;
+      height: 116px;
+      background: #10142A;
+      border: 2px solid var(--cobalt-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .wq-verdict {
+      font-family: var(--pixel);
+      font-size: clamp(13px, 2.4vw, 18px);
+      margin-bottom: 6px;
+    }
+
+    .wq-verdict.ready { color: var(--emerald); }
+    .wq-verdict.caution { color: var(--gold); }
+    .wq-verdict.clash { color: var(--red); }
+
+    .wq-note {
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .wq-cats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wq-cat-label {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .wq-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wq-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid rgba(77, 91, 255, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .wq-chip:hover { border-color: var(--cyan); }
+    .wq-chip.selected {
+      border-color: var(--gold);
+      background: #232850;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(255,255,255,0.45);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Public My Closet Editor */
+    .wq-editor {
+      display: none;
+      background: var(--bg);
+      border: 2px solid var(--cyan);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .wq-editor.open { display: block; animation: fadeIn 0.18s ease; }
+
+    .wq-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .wq-field label {
+      display: block;
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--cyan);
+      margin-bottom: 5px;
+    }
+
+    .wq-field input[type="text"],
+    .wq-field select {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--cobalt);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .wq-color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wq-color-row input[type="color"] {
+      width: 42px;
+      height: 36px;
+      border: 2px solid var(--cobalt);
+      background: var(--card);
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .wq-manage-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .wq-del-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(77, 91, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wq-del-btn {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    /* Footer & Visitor Counter */
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 2px solid rgba(33, 33, 222, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: #07080F;
+      border: 2px solid var(--cobalt);
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .visitor-digits {
+      color: var(--emerald);
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(0, 229, 163, 0.45);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      background: var(--panel);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 10px 14px;
+      font-family: var(--pixel);
+      font-size: 9px;
+      box-shadow: 4px 4px 0 #000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .hero-media { aspect-ratio: 16 / 10; min-height: 230px; }
+      .wq-hud { grid-template-columns: 1fr; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-inner">
+      <button class="brand-btn" id="brandHomeBtn" type="button">
+        <span class="brand-dot"></span>
+        <span>ABONEHEAD.COM</span>
+      </button>
+      <div class="hud-controls">
+        <button class="hud-pill" id="creditBtn" type="button">CREDITS: 01</button>
+        <button class="hud-pill" id="sfxBtn" type="button">SFX: OFF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Arcade Marquee -->
+    <section class="hero" aria-label="Abonehead Arcade Banner">
+      <div class="hero-media">
+        <img src="./banner.jpg" alt="80s pixel art street art alley lined with glowing retro arcade cabinets">
+        <div class="hero-scanlines"></div>
+        <div class="hero-overlay">
+          <div class="hero-kicker">PLAYER 1 READY // EST. 2026</div>
+          <h1 class="hero-title">ABONEHEAD.COM</h1>
+          <p class="hero-sub">Home of <strong>ManApps</strong> — tiny, fast, ad-free 8-bit tools built for everyday problems.</p>
+          <div class="hero-actions">
+            <button class="btn" id="heroManappsBtn" type="button">▶ PLAY WARDROBE QUEST</button>
+            <button class="btn btn-secondary" id="heroAboutBtn" type="button">◆ ABOUT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Playable Public Starter: Wardrobe Quest -->
+    <section class="wq-cabinet" id="wqCabinet" aria-label="Wardrobe Quest Public Starter">
+      <div class="wq-topbar">
+        <div>
+          <div class="section-title">CARTRIDGE #01 // WARDROBE QUEST</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Public Edition · Starter Closet + Add Your Own Clothes</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" id="wqAutoBtn" type="button">⚡ AUTO-FIT</button>
+          <button class="btn btn-secondary" id="wqEditBtn" type="button">+ MY CLOSET</button>
+          <button class="btn btn-secondary" id="wqCloseBtn" type="button">← MANAPPS</button>
+        </div>
+      </div>
+
+      <div class="wq-editor" id="wqEditor">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <div style="font-family:var(--pixel); font-size:10px; color:var(--gold);">CUSTOMIZE YOUR CLOSET (SAVED ON YOUR DEVICE)</div>
+          <button class="vote-btn" id="wqResetBtn" type="button">↺ RESET STARTER</button>
+        </div>
+        <div class="wq-form">
+          <div class="wq-field">
+            <label for="wqAddCat">CATEGORY</label>
+            <select id="wqAddCat">
+              <option value="shirt">01 Shirt</option>
+              <option value="trousers">02 Trousers</option>
+              <option value="layer">03 Layer</option>
+              <option value="shoes">04 Shoes</option>
+              <option value="belt">05 Belt</option>
+            </select>
+          </div>
+          <div class="wq-field">
+            <label for="wqAddName">ITEM NAME</label>
+            <input type="text" id="wqAddName" placeholder="e.g. Black Polo" maxlength="32">
+          </div>
+          <div class="wq-field">
+            <label for="wqAddColor">FABRIC COLOR</label>
+            <div class="wq-color-row">
+              <input type="color" id="wqAddColor" value="#3B82F6">
+              <label class="vote-btn" for="wqPhotoInput" style="margin:0; cursor:pointer;">📷 SAMPLE PHOTO</label>
+              <input type="file" id="wqPhotoInput" accept="image/*" style="display:none;">
+            </div>
+          </div>
+          <div class="wq-field">
+            <label for="wqAddStyle">VIBE / STYLE</label>
+            <select id="wqAddStyle">
+              <option value="classic">Classic / Neutral</option>
+              <option value="stripe">Patterned / Striped</option>
+              <option value="loud">Bold / Statement</option>
+            </select>
+          </div>
+          <div class="wq-field">
+            <button class="btn btn-emerald" id="wqAddBtn" type="button" style="width:100%; justify-content:center;">+ ADD ITEM</button>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--muted);">Remove items you don't own (click ×):</div>
+        <div class="wq-manage-list" id="wqManageList"></div>
+      </div>
+
+      <div class="wq-hud">
+        <div class="wq-avatar-box" id="wqAvatarBox" aria-label="8-bit outfit preview avatar"></div>
+        <div>
+          <div class="wq-verdict ready" id="wqVerdict">READY! // 96 PTS</div>
+          <div class="wq-note" id="wqNote">Crisp classic balance: white OCBD, navy chinos, and clean white sneakers.</div>
+          <div style="font-size:11px; color:var(--cyan);" id="wqSummary"></div>
+        </div>
+      </div>
+
+      <div class="wq-cats" id="wqCats"></div>
+    </section>
+
+    <!-- Stage Selector -->
+    <nav class="stage-nav" aria-label="Site sections">
+      <button class="stage-tab active" data-stage="manapps" type="button">01 MANAPPS</button>
+      <button class="stage-tab" data-stage="about" type="button">02 ABOUT</button>
+    </nav>
+
+    <!-- STAGE 01: MANAPPS -->
+    <section class="stage-panel active" id="stage-manapps">
+      <div class="section-head">
+        <h2 class="section-title">SELECT A MANAPP CARTRIDGE</h2>
+        <span class="section-badge">1 PLAYABLE · $0 · NO ADS</span>
+      </div>
+
+      <div class="cartridge-grid">
+        <article class="cartridge featured">
+          <div class="cart-top">
+            <span class="cart-slot">CARTRIDGE #01</span>
+            <span class="pill pill-live">PLAYABLE</span>
+          </div>
+          <div class="cart-hero">
+            <div class="cart-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="4" y="1" width="4" height="3" fill="#F6C89F"/>
+                <rect x="4" y="0" width="4" height="1" fill="#4A321F"/>
+                <rect x="3" y="4" width="6" height="4" fill="#E2E8F0"/>
+                <rect x="2" y="4" width="1" height="3" fill="#E2E8F0"/>
+                <rect x="9" y="4" width="1" height="3" fill="#E2E8F0"/>
+                <rect x="3" y="8" width="6" height="1" fill="#7C4A26"/>
+                <rect x="3" y="9" width="2" height="2" fill="#1E3A5F"/>
+                <rect x="7" y="9" width="2" height="2" fill="#1E3A5F"/>
+                <rect x="2" y="11" width="3" height="1" fill="#F8FAFC"/>
+                <rect x="7" y="11" width="3" height="1" fill="#F8FAFC"/>
+              </svg>
+            </div>
+            <div class="cart-name">WARDROBE QUEST</div>
+          </div>
+          <p class="cart-desc">8-bit outfit matcher for boneheads who stare at their closet every morning. Pick your shirt, trousers, layer, shoes &amp; accessories for an instant fit check or hit Auto-Fit.</p>
+          <div>
+            <button class="btn btn-emerald" id="launchWqBtn" type="button" style="width:100%; justify-content:center;">▶ PLAY WARDROBE QUEST</button>
+          </div>
+        </article>
+
+        <article class="cartridge">
+          <div class="cart-top">
+            <span class="cart-slot">CARTRIDGE #02</span>
+            <span class="pill pill-soon">IN THE LAB</span>
+          </div>
+          <div class="cart-hero">
+            <div class="cart-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 10 10" shape-rendering="crispEdges">
+                <rect x="1" y="1" width="8" height="8" fill="#1E293B"/>
+                <rect x="2" y="2" width="6" height="6" fill="#FFD93D"/>
+                <rect x="4" y="3" width="2" height="2" fill="#0B0C14"/>
+                <rect x="4" y="6" width="2" height="1" fill="#0B0C14"/>
+              </svg>
+            </div>
+            <div class="cart-name">VOTE NEXT MANAPP</div>
+          </div>
+          <p class="cart-desc">Pick what drops into Cartridge #02 next. Votes save locally while the next tool gets built.</p>
+          <div class="vote-list" id="voteList"></div>
+        </article>
+
+        <article class="cartridge">
+          <div class="cart-top">
+            <span class="cart-slot">CARTRIDGE #03</span>
+            <span class="pill pill-coin">INSERT COIN</span>
+          </div>
+          <div class="cart-hero">
+            <div class="cart-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 10 10" shape-rendering="crispEdges">
+                <rect x="3" y="1" width="4" height="8" fill="#FFD93D"/>
+                <rect x="2" y="2" width="6" height="6" fill="#FFD93D"/>
+                <rect x="4" y="3" width="2" height="4" fill="#B45309"/>
+              </svg>
+            </div>
+            <div class="cart-name">FUTURE MANAPP</div>
+          </div>
+          <p class="cart-desc">Reserved arcade slot for the next ManApp to graduate from the lab. Drop a coin for fun while it cooks.</p>
+          <div>
+            <button class="btn btn-secondary" id="insertCoinCardBtn" type="button" style="width:100%; justify-content:center;">+ INSERT COIN</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 02: ABOUT -->
+    <section class="stage-panel" id="stage-about">
+      <div class="section-head">
+        <h2 class="section-title">PLAYER 1 // ABOUT ABONEHEAD.COM</h2>
+        <span class="section-badge">8-BIT EDITION</span>
+      </div>
+
+      <div class="arcade-box">
+        <p style="font-size:13px; color:#E2E8F0; line-height:1.7;">
+          <strong>abonehead.com</strong> is the home of <strong>ManApps</strong> — lightweight, no-nonsense 8-bit mini-apps that solve one annoying everyday problem and get out of your way. No accounts, no subscriptions, no clutter.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-val">FREE</div>
+            <div class="stat-lbl">Always $0 to Use</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">NO ADS</div>
+            <div class="stat-lbl">Zero Pop-Ups</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">NO LOGIN</div>
+            <div class="stat-lbl">Open &amp; Play</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">PHONE</div>
+            <div class="stat-lbl">Save to Home Screen</div>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-emerald" id="aboutPlayBtn" type="button">▶ TRY WARDROBE QUEST</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 ABONEHEAD.COM · MANAPPS</span>
+      <div class="visitor-counter" title="Retro arcade visit counter">
+        <span>VISITORS</span>
+        <span class="visitor-digits" id="visitorDigits">000001</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // --- Web Audio 8-Bit SFX ---
+    let sfxEnabled = false;
+    let audioCtx = null;
+
+    function playTone(freq, dur, type, delay) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime + (delay || 0);
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch (e) {}
+    }
+
+    function sfxCoin() { playTone(988, 0.08, 'square', 0); playTone(1319, 0.22, 'square', 0.08); }
+    function sfxClick() { playTone(660, 0.06, 'square', 0); }
+    function sfxPowerup() { playTone(523, 0.07, 'square', 0); playTone(659, 0.07, 'square', 0.07); playTone(784, 0.14, 'square', 0.14); }
+
+    // --- Toast ---
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // --- Credits & SFX ---
+    let credits = 1;
+    try {
+      const saved = parseInt(localStorage.getItem('abonehead_credits') || '1', 10);
+      if (!isNaN(saved) && saved > 0) credits = saved;
+    } catch (e) {}
+
+    function renderCredits() {
+      document.getElementById('creditBtn').textContent = 'CREDITS: ' + String(credits).padStart(2, '0');
+    }
+
+    function addCredit() {
+      credits = Math.min(99, credits + 1);
+      try { localStorage.setItem('abonehead_credits', String(credits)); } catch (e) {}
+      renderCredits();
+      sfxCoin();
+      showToast('+1 CREDIT INSERTED!');
+    }
+
+    document.getElementById('creditBtn').addEventListener('click', addCredit);
+    document.getElementById('insertCoinCardBtn').addEventListener('click', addCredit);
+
+    document.getElementById('sfxBtn').addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('sfxBtn');
+      btn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      btn.classList.toggle('sfx-on', sfxEnabled);
+      if (sfxEnabled) sfxPowerup();
+      showToast(sfxEnabled ? '8-BIT SFX ENABLED' : 'SFX MUTED');
+    });
+
+    // --- Stage Navigation ---
+    function setStage(stage, silent) {
+      const valid = ['manapps', 'about'];
+      const target = valid.includes(stage) ? stage : 'manapps';
+      document.querySelectorAll('.stage-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stage === target);
+      });
+      document.querySelectorAll('.stage-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'stage-' + target);
+      });
+      if (!silent) {
+        sfxClick();
+        try { history.replaceState(null, '', '#' + target); } catch (e) {}
+      }
+    }
+
+    document.querySelectorAll('.stage-tab').forEach(btn => {
+      btn.addEventListener('click', () => setStage(btn.dataset.stage));
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      document.getElementById('wqCabinet').classList.remove('open');
+      setStage('manapps');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('heroManappsBtn').addEventListener('click', () => {
+      setStage('manapps', true);
+      openWardrobeQuest();
+    });
+
+    document.getElementById('heroAboutBtn').addEventListener('click', () => {
+      setStage('about');
+      document.getElementById('stage-about').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // --- Vote Widget ---
+    const VOTE_IDEAS = [
+      { id: 'chore', name: 'Chore Quest', sub: 'Stop making your wife remind you', base: 18 },
+      { id: 'meal', name: 'Meal Quest', sub: 'Match ingredients & plan dinner', base: 14 },
+      { id: 'pub', name: 'Pub Crawl Quest', sub: 'Check off the bars you have hit', base: 11 }
+    ];
+    let myVotes = {};
+    try { myVotes = JSON.parse(localStorage.getItem('abonehead_votes') || '{}'); } catch (e) {}
+
+    function renderVotes() {
+      const wrap = document.getElementById('voteList');
+      wrap.innerHTML = '';
+      VOTE_IDEAS.forEach(item => {
+        const voted = !!myVotes[item.id];
+        const count = item.base + (voted ? 1 : 0);
+        const row = document.createElement('div');
+        row.className = 'vote-row';
+        row.innerHTML = '<div><div style="font-weight:700; color:var(--text);">' + item.name + '</div><div style="font-size:11px; color:var(--muted);">' + item.sub + '</div></div>';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vote-btn' + (voted ? ' voted' : '');
+        btn.textContent = (voted ? '✓ ' : '+1 · ') + count;
+        btn.addEventListener('click', () => {
+          myVotes[item.id] = !myVotes[item.id];
+          try { localStorage.setItem('abonehead_votes', JSON.stringify(myVotes)); } catch (e) {}
+          sfxCoin();
+          renderVotes();
+          showToast(myVotes[item.id] ? 'VOTED: ' + item.name.toUpperCase() : 'VOTE REMOVED');
+        });
+        row.appendChild(btn);
+        wrap.appendChild(row);
+      });
+    }
+
+    // --- Embedded Public Starter Wardrobe Quest (100% Generic Closet) ---
+    const STARTER_CLOSET = {
+      shirt: [
+        { id: 'white_ocbd', label: 'White OCBD', color: '#F8FAFC', pattern: 'solid', formality: 2 },
+        { id: 'blue_ocbd', label: 'Light Blue OCBD', color: '#93C5FD', pattern: 'solid', formality: 2 },
+        { id: 'stripe_ocbd', label: 'Blue Stripe OCBD', color: '#60A5FA', pattern: 'stripe', formality: 2 },
+        { id: 'white_tee', label: 'White Heavy Tee', color: '#E2E8F0', pattern: 'solid', formality: 1 }
+      ],
+      trousers: [
+        { id: 'navy_chino', label: 'Deep Navy Chinos', color: '#1E3A5F', tone: 'dark', formality: 2 },
+        { id: 'khaki_chino', label: 'Sand Khaki Chinos', color: '#C6A97E', tone: 'earth', formality: 2 },
+        { id: 'olive_chino', label: 'Olive Chinos', color: '#4B5E42', tone: 'earth', formality: 2 },
+        { id: 'dark_denim', label: 'Dark Indigo Jeans', color: '#172554', tone: 'dark', formality: 1 }
+      ],
+      layer: [
+        { id: 'none', label: 'No Layer', color: 'transparent', type: 'none', formality: 0 },
+        { id: 'navy_crew', label: 'Navy Crewneck', color: '#1E293B', type: 'jumper', formality: 2 },
+        { id: 'grey_crew', label: 'Heather Grey Crewneck', color: '#94A3B8', type: 'jumper', formality: 2 },
+        { id: 'navy_blazer', label: 'Unstructured Navy Blazer', color: '#172554', type: 'blazer', formality: 3 },
+        { id: 'olive_bomber', label: 'Olive Bomber Jacket', color: '#3F4E3A', type: 'jacket', formality: 1 }
+      ],
+      shoes: [
+        { id: 'white_sneak', label: 'White Leather Sneakers', color: '#F8FAFC', tone: 'neutral', loud: false, formality: 1 },
+        { id: 'brown_loafer', label: 'Brown Leather Loafers', color: '#78350F', tone: 'brown', loud: false, formality: 3 },
+        { id: 'suede_chukka', label: 'Sand Suede Chukka Boots', color: '#B48A60', tone: 'brown', loud: false, formality: 2 },
+        { id: 'retro_runner', label: 'Bold Retro Runners', color: '#F97316', tone: 'loud', loud: true, formality: 1 }
+      ],
+      belt: [
+        { id: 'brown_belt', label: 'Brown Leather Belt', color: '#7C4A26', tone: 'brown' },
+        { id: 'black_belt', label: 'Black Leather Belt', color: '#111827', tone: 'black' },
+        { id: 'navy_woven', label: 'Navy Woven Belt', color: '#1E3A8A', tone: 'navy' }
+      ]
+    };
+
+    let publicCloset = JSON.parse(JSON.stringify(STARTER_CLOSET));
+    try {
+      const savedCloset = JSON.parse(localStorage.getItem('abonehead_public_closet') || 'null');
+      if (savedCloset && savedCloset.shirt && savedCloset.trousers && savedCloset.shoes) {
+        publicCloset = savedCloset;
+      }
+    } catch (e) {}
+
+    function savePublicCloset() {
+      try { localStorage.setItem('abonehead_public_closet', JSON.stringify(publicCloset)); } catch (e) {}
+    }
+
+    const wqState = {
+      shirt: 'white_ocbd',
+      trousers: 'navy_chino',
+      layer: 'none',
+      shoes: 'white_sneak',
+      belt: 'brown_belt'
+    };
+
+    function getItem(cat) {
+      const arr = publicCloset[cat] || STARTER_CLOSET[cat];
+      return arr.find(i => i.id === wqState[cat]) || arr[0];
+    }
+
+    function evaluateOutfit() {
+      const sh = getItem('shirt');
+      const tr = getItem('trousers');
+      const ly = getItem('layer');
+      const so = getItem('shoes');
+      const bl = getItem('belt');
+
+      const issues = [];
+      let score = 96;
+
+      if (so.loud && (ly.type === 'blazer' || sh.pattern === 'stripe')) {
+        issues.push('One Statement Law: loud retro runners clash with a blazer or striped shirt.');
+        score -= 35;
+      }
+      if (ly.id === 'navy_crew' && tr.id === 'navy_chino') {
+        issues.push('Navy crewneck on navy chinos blends together — try khaki or olive trousers.');
+        score -= 18;
+      }
+      if (ly.id === 'olive_bomber' && tr.id === 'olive_chino') {
+        issues.push('Olive-on-olive looks like a uniform — swap to navy chinos or dark denim.');
+        score -= 22;
+      }
+      if (ly.type === 'blazer' && sh.id === 'white_tee' && so.id === 'brown_loafer') {
+        issues.push('Loafers + blazer want a collared shirt rather than a plain tee.');
+        score -= 15;
+      }
+      if (so.tone === 'brown' && bl.tone === 'black') {
+        issues.push('Brown shoes with a black belt — switch to the brown leather or navy woven belt.');
+        score -= 14;
+      }
+
+      if (score >= 85) {
+        return { cls: 'ready', label: 'READY! // ' + score + ' PTS', note: 'Balanced colors and clean proportions. Good to walk out the door.' };
+      }
+      if (score >= 68) {
+        return { cls: 'caution', label: 'CAUTION! // ' + score + ' PTS', note: issues[0] };
+      }
+      return { cls: 'clash', label: 'CLASH! // ' + score + ' PTS', note: issues[0] };
+    }
+
+    function renderAvatar() {
+      const sh = getItem('shirt');
+      const tr = getItem('trousers');
+      const ly = getItem('layer');
+      const so = getItem('shoes');
+      const bl = getItem('belt');
+
+      const torsoColor = ly.type === 'jumper' ? ly.color : sh.color;
+      const sleeveColor = ly.type !== 'none' ? ly.color : sh.color;
+      const blazerSides = (ly.type === 'blazer' || ly.type === 'jacket')
+        ? '<rect x="4" y="5" width="2" height="5" fill="' + ly.color + '"/><rect x="10" y="5" width="2" height="5" fill="' + ly.color + '"/>'
+        : '';
+      const stripeOverlay = (sh.pattern === 'stripe' && ly.type !== 'jumper')
+        ? '<rect x="6" y="5" width="1" height="5" fill="#EFF6FF"/><rect x="8" y="5" width="1" height="5" fill="#EFF6FF"/>'
+        : '';
+
+      document.getElementById('wqAvatarBox').innerHTML =
+        '<svg width="80" height="96" viewBox="0 0 16 20" shape-rendering="crispEdges">' +
+          '<rect x="6" y="1" width="4" height="1" fill="#4A321F"/>' +
+          '<rect x="5" y="2" width="6" height="3" fill="#F6C89F"/>' +
+          '<rect x="6" y="3" width="1" height="1" fill="#0B0C14"/>' +
+          '<rect x="9" y="3" width="1" height="1" fill="#0B0C14"/>' +
+          '<rect x="4" y="5" width="8" height="5" fill="' + torsoColor + '"/>' +
+          stripeOverlay +
+          blazerSides +
+          '<rect x="2" y="5" width="2" height="4" fill="' + sleeveColor + '"/>' +
+          '<rect x="12" y="5" width="2" height="4" fill="' + sleeveColor + '"/>' +
+          '<rect x="2" y="9" width="2" height="1" fill="#F6C89F"/>' +
+          '<rect x="12" y="9" width="2" height="1" fill="#F6C89F"/>' +
+          '<rect x="4" y="10" width="8" height="1" fill="' + bl.color + '"/>' +
+          '<rect x="7" y="10" width="2" height="1" fill="#CBD5E1"/>' +
+          '<rect x="4" y="11" width="3" height="6" fill="' + tr.color + '"/>' +
+          '<rect x="9" y="11" width="3" height="6" fill="' + tr.color + '"/>' +
+          '<rect x="7" y="11" width="2" height="2" fill="' + tr.color + '"/>' +
+          '<rect x="3" y="17" width="4" height="2" fill="' + so.color + '"/>' +
+          '<rect x="9" y="17" width="4" height="2" fill="' + so.color + '"/>' +
+        '</svg>';
+    }
+
+    function renderWardrobeQuest() {
+      const verdict = evaluateOutfit();
+      const vEl = document.getElementById('wqVerdict');
+      vEl.className = 'wq-verdict ' + verdict.cls;
+      vEl.textContent = verdict.label;
+      document.getElementById('wqNote').textContent = verdict.note;
+      document.getElementById('wqSummary').textContent =
+        getItem('shirt').label + ' + ' + getItem('trousers').label +
+        (wqState.layer !== 'none' ? ' + ' + getItem('layer').label : '') +
+        ' + ' + getItem('shoes').label;
+
+      renderAvatar();
+
+      const catsWrap = document.getElementById('wqCats');
+      catsWrap.innerHTML = '';
+      const labels = {
+        shirt: '01 SHIRT',
+        trousers: '02 TROUSERS',
+        layer: '03 LAYER',
+        shoes: '04 SHOES',
+        belt: '05 BELT'
+      };
+      Object.keys(publicCloset).forEach(cat => {
+        const block = document.createElement('div');
+        const lbl = document.createElement('div');
+        lbl.className = 'wq-cat-label';
+        lbl.textContent = labels[cat];
+        block.appendChild(lbl);
+
+        const row = document.createElement('div');
+        row.className = 'wq-row';
+        publicCloset[cat].forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wq-chip' + (wqState[cat] === item.id ? ' selected' : '');
+          const sw = item.color !== 'transparent'
+            ? '<span class="swatch" style="background:' + item.color + '"></span>'
+            : '';
+          btn.innerHTML = sw + '<span>' + item.label + '</span>';
+          btn.addEventListener('click', () => {
+            wqState[cat] = item.id;
+            sfxClick();
+            renderWardrobeQuest();
+          });
+          row.appendChild(btn);
+        });
+        block.appendChild(row);
+        catsWrap.appendChild(block);
+      });
+      renderManageList();
+    }
+
+    function renderManageList() {
+      const list = document.getElementById('wqManageList');
+      if (!list) return;
+      list.innerHTML = '';
+      const activeCat = document.getElementById('wqAddCat').value;
+      const items = publicCloset[activeCat] || [];
+      items.forEach(item => {
+        if (item.id === 'none') return;
+        const chip = document.createElement('span');
+        chip.className = 'wq-del-chip';
+        chip.innerHTML = '<span class="swatch" style="background:' + item.color + '"></span><span>' + item.label + '</span>';
+        if (items.length > 1) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'wq-del-btn';
+          del.title = 'Remove ' + item.label;
+          del.textContent = '×';
+          del.addEventListener('click', () => {
+            publicCloset[activeCat] = publicCloset[activeCat].filter(x => x.id !== item.id);
+            if (wqState[activeCat] === item.id) wqState[activeCat] = publicCloset[activeCat][0].id;
+            savePublicCloset();
+            sfxClick();
+            renderWardrobeQuest();
+            showToast('REMOVED: ' + item.label.toUpperCase());
+          });
+          chip.appendChild(del);
+        }
+        list.appendChild(chip);
+      });
+    }
+
+    document.getElementById('wqEditBtn').addEventListener('click', () => {
+      const ed = document.getElementById('wqEditor');
+      ed.classList.toggle('open');
+      sfxClick();
+      renderManageList();
+    });
+
+    document.getElementById('wqAddCat').addEventListener('change', renderManageList);
+
+    document.getElementById('wqAddBtn').addEventListener('click', () => {
+      const cat = document.getElementById('wqAddCat').value;
+      const nameEl = document.getElementById('wqAddName');
+      const label = (nameEl.value || '').trim();
+      const color = document.getElementById('wqAddColor').value || '#3B82F6';
+      const style = document.getElementById('wqAddStyle').value;
+      if (!label) {
+        showToast('ENTER AN ITEM NAME FIRST');
+        return;
+      }
+      const id = 'custom_' + Date.now();
+      const newItem = {
+        id: id,
+        label: label,
+        color: color,
+        pattern: style === 'stripe' ? 'stripe' : 'solid',
+        loud: style === 'loud',
+        tone: style === 'loud' ? 'loud' : 'neutral',
+        type: cat === 'layer' ? 'jacket' : 'standard',
+        formality: 2
+      };
+      publicCloset[cat].push(newItem);
+      wqState[cat] = id;
+      nameEl.value = '';
+      savePublicCloset();
+      sfxPowerup();
+      renderWardrobeQuest();
+      showToast('ADDED TO YOUR CLOSET!');
+    });
+
+    document.getElementById('wqPhotoInput').addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 24;
+          canvas.height = 24;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 24, 24);
+          const data = ctx.getImageData(6, 6, 12, 12).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+          }
+          if (n > 0) {
+            const hex = '#' + [r / n, g / n, b / n].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+            document.getElementById('wqAddColor').value = hex;
+            sfxCoin();
+            showToast('COLOR SAMPLED: ' + hex.toUpperCase());
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    });
+
+    let resetArmed = false;
+    document.getElementById('wqResetBtn').addEventListener('click', () => {
+      const btn = document.getElementById('wqResetBtn');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = 'TAP AGAIN TO RESET';
+        setTimeout(() => { resetArmed = false; btn.textContent = '↺ RESET STARTER'; }, 3000);
+        return;
+      }
+      resetArmed = false;
+      btn.textContent = '↺ RESET STARTER';
+      publicCloset = JSON.parse(JSON.stringify(STARTER_CLOSET));
+      Object.keys(publicCloset).forEach(c => { wqState[c] = publicCloset[c][0].id; });
+      savePublicCloset();
+      sfxClick();
+      renderWardrobeQuest();
+      showToast('STARTER CLOSET RESTORED');
+    });
+
+    function openWardrobeQuest() {
+      const cab = document.getElementById('wqCabinet');
+      cab.classList.add('open');
+      renderWardrobeQuest();
+      sfxPowerup();
+      cab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('launchWqBtn').addEventListener('click', openWardrobeQuest);
+    document.getElementById('aboutPlayBtn').addEventListener('click', openWardrobeQuest);
+    document.getElementById('wqCloseBtn').addEventListener('click', () => {
+      document.getElementById('wqCabinet').classList.remove('open');
+      sfxClick();
+    });
+
+    document.getElementById('wqAutoBtn').addEventListener('click', () => {
+      for (let tries = 0; tries < 25; tries++) {
+        Object.keys(publicCloset).forEach(cat => {
+          const arr = publicCloset[cat];
+          wqState[cat] = arr[Math.floor(Math.random() * arr.length)].id;
+        });
+        if (evaluateOutfit().cls === 'ready') break;
+      }
+      sfxPowerup();
+      renderWardrobeQuest();
+      showToast('AUTO-FIT EQUIPPED!');
+    });
+
+    // --- Retro Visitor Counter ---
+    function initVisitorCounter() {
+      const el = document.getElementById('visitorDigits');
+      let visits = 1;
+      try {
+        const prev = parseInt(localStorage.getItem('abonehead_visits') || '0', 10);
+        visits = (isNaN(prev) ? 0 : prev) + 1;
+        localStorage.setItem('abonehead_visits', String(visits));
+      } catch (e) {}
+      el.textContent = String(visits).padStart(6, '0');
+    }
+
+    // --- Init ---
+    renderCredits();
+    renderVotes();
+    renderWardrobeQuest();
+    initVisitorCounter();
+    const initHash = (location.hash || '').replace('#', '');
+    if (initHash) setStage(initHash, true);
+  </script>
+</body>
+</html>
