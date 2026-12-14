@@ -741,81 +741,11 @@
           <h1 class="hero-title">ABONEHEAD.COM</h1>
           <p class="hero-sub">Home of <strong>ManApps</strong> — tiny, fast, ad-free 8-bit tools built for everyday problems.</p>
           <div class="hero-actions">
-            <button class="btn" id="heroManappsBtn" type="button">▶ PLAY WARDROBE QUEST</button>
+            <a class="btn" id="heroManappsBtn" href="./manapps/wardrobe/" style="text-decoration:none;">▶ PLAY WARDROBE QUEST</a>
             <button class="btn btn-secondary" id="heroAboutBtn" type="button">◆ ABOUT</button>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- Embedded Playable Public Starter: Wardrobe Quest -->
-    <section class="wq-cabinet" id="wqCabinet" aria-label="Wardrobe Quest Public Starter">
-      <div class="wq-topbar">
-        <div>
-          <div class="section-title">CARTRIDGE #01 // WARDROBE QUEST</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Public Edition · Starter Closet + Add Your Own Clothes</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-emerald" id="wqAutoBtn" type="button">⚡ AUTO-FIT</button>
-          <button class="btn btn-secondary" id="wqEditBtn" type="button">+ MY CLOSET</button>
-          <button class="btn btn-secondary" id="wqCloseBtn" type="button">← MANAPPS</button>
-        </div>
-      </div>
-
-      <div class="wq-editor" id="wqEditor">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <div style="font-family:var(--pixel); font-size:10px; color:var(--gold);">CUSTOMIZE YOUR CLOSET (SAVED ON YOUR DEVICE)</div>
-          <button class="vote-btn" id="wqResetBtn" type="button">↺ RESET STARTER</button>
-        </div>
-        <div class="wq-form">
-          <div class="wq-field">
-            <label for="wqAddCat">CATEGORY</label>
-            <select id="wqAddCat">
-              <option value="shirt">01 Shirt</option>
-              <option value="trousers">02 Trousers</option>
-              <option value="layer">03 Layer</option>
-              <option value="shoes">04 Shoes</option>
-              <option value="belt">05 Belt</option>
-            </select>
-          </div>
-          <div class="wq-field">
-            <label for="wqAddName">ITEM NAME</label>
-            <input type="text" id="wqAddName" placeholder="e.g. Black Polo" maxlength="32">
-          </div>
-          <div class="wq-field">
-            <label for="wqAddColor">FABRIC COLOR</label>
-            <div class="wq-color-row">
-              <input type="color" id="wqAddColor" value="#3B82F6">
-              <label class="vote-btn" for="wqPhotoInput" style="margin:0; cursor:pointer;">📷 SAMPLE PHOTO</label>
-              <input type="file" id="wqPhotoInput" accept="image/*" style="display:none;">
-            </div>
-          </div>
-          <div class="wq-field">
-            <label for="wqAddStyle">VIBE / STYLE</label>
-            <select id="wqAddStyle">
-              <option value="classic">Classic / Neutral</option>
-              <option value="stripe">Patterned / Striped</option>
-              <option value="loud">Bold / Statement</option>
-            </select>
-          </div>
-          <div class="wq-field">
-            <button class="btn btn-emerald" id="wqAddBtn" type="button" style="width:100%; justify-content:center;">+ ADD ITEM</button>
-          </div>
-        </div>
-        <div style="font-size:11px; color:var(--muted);">Remove items you don't own (click ×):</div>
-        <div class="wq-manage-list" id="wqManageList"></div>
-      </div>
-
-      <div class="wq-hud">
-        <div class="wq-avatar-box" id="wqAvatarBox" aria-label="8-bit outfit preview avatar"></div>
-        <div>
-          <div class="wq-verdict ready" id="wqVerdict">READY! // 96 PTS</div>
-          <div class="wq-note" id="wqNote">Crisp classic balance: white OCBD, navy chinos, and clean white sneakers.</div>
-          <div style="font-size:11px; color:var(--cyan);" id="wqSummary"></div>
-        </div>
-      </div>
-
-      <div class="wq-cats" id="wqCats"></div>
     </section>
 
     <!-- Stage Selector -->
@@ -856,7 +786,7 @@
           </div>
           <p class="cart-desc">8-bit outfit matcher for boneheads who stare at their closet every morning. Pick your shirt, trousers, layer, shoes &amp; accessories for an instant fit check or hit Auto-Fit.</p>
           <div>
-            <button class="btn btn-emerald" id="launchWqBtn" type="button" style="width:100%; justify-content:center;">▶ PLAY WARDROBE QUEST</button>
+            <a class="btn btn-emerald" id="launchWqBtn" href="./manapps/wardrobe/" style="width:100%; justify-content:center; text-decoration:none;">▶ PLAY WARDROBE QUEST</a>
           </div>
         </article>
 
@@ -933,7 +863,7 @@
           </div>
         </div>
         <div>
-          <button class="btn btn-emerald" id="aboutPlayBtn" type="button">▶ TRY WARDROBE QUEST</button>
+          <a class="btn btn-emerald" id="aboutPlayBtn" href="./manapps/wardrobe/" style="text-decoration:none;">▶ TRY WARDROBE QUEST</a>
         </div>
       </div>
     </section>
@@ -1043,15 +973,11 @@
     });
 
     document.getElementById('brandHomeBtn').addEventListener('click', () => {
-      document.getElementById('wqCabinet').classList.remove('open');
       setStage('manapps');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    document.getElementById('heroManappsBtn').addEventListener('click', () => {
-      setStage('manapps', true);
-      openWardrobeQuest();
-    });
+    document.getElementById('heroManappsBtn').addEventListener('click', () => sfxPowerup());
 
     document.getElementById('heroAboutBtn').addEventListener('click', () => {
       setStage('about');
@@ -1092,340 +1018,6 @@
       });
     }
 
-    // --- Embedded Public Starter Wardrobe Quest (100% Generic Closet) ---
-    const STARTER_CLOSET = {
-      shirt: [
-        { id: 'white_ocbd', label: 'White OCBD', color: '#F8FAFC', pattern: 'solid', formality: 2 },
-        { id: 'blue_ocbd', label: 'Light Blue OCBD', color: '#93C5FD', pattern: 'solid', formality: 2 },
-        { id: 'stripe_ocbd', label: 'Blue Stripe OCBD', color: '#60A5FA', pattern: 'stripe', formality: 2 },
-        { id: 'white_tee', label: 'White Heavy Tee', color: '#E2E8F0', pattern: 'solid', formality: 1 }
-      ],
-      trousers: [
-        { id: 'navy_chino', label: 'Deep Navy Chinos', color: '#1E3A5F', tone: 'dark', formality: 2 },
-        { id: 'khaki_chino', label: 'Sand Khaki Chinos', color: '#C6A97E', tone: 'earth', formality: 2 },
-        { id: 'olive_chino', label: 'Olive Chinos', color: '#4B5E42', tone: 'earth', formality: 2 },
-        { id: 'dark_denim', label: 'Dark Indigo Jeans', color: '#172554', tone: 'dark', formality: 1 }
-      ],
-      layer: [
-        { id: 'none', label: 'No Layer', color: 'transparent', type: 'none', formality: 0 },
-        { id: 'navy_crew', label: 'Navy Crewneck', color: '#1E293B', type: 'jumper', formality: 2 },
-        { id: 'grey_crew', label: 'Heather Grey Crewneck', color: '#94A3B8', type: 'jumper', formality: 2 },
-        { id: 'navy_blazer', label: 'Unstructured Navy Blazer', color: '#172554', type: 'blazer', formality: 3 },
-        { id: 'olive_bomber', label: 'Olive Bomber Jacket', color: '#3F4E3A', type: 'jacket', formality: 1 }
-      ],
-      shoes: [
-        { id: 'white_sneak', label: 'White Leather Sneakers', color: '#F8FAFC', tone: 'neutral', loud: false, formality: 1 },
-        { id: 'brown_loafer', label: 'Brown Leather Loafers', color: '#78350F', tone: 'brown', loud: false, formality: 3 },
-        { id: 'suede_chukka', label: 'Sand Suede Chukka Boots', color: '#B48A60', tone: 'brown', loud: false, formality: 2 },
-        { id: 'retro_runner', label: 'Bold Retro Runners', color: '#F97316', tone: 'loud', loud: true, formality: 1 }
-      ],
-      belt: [
-        { id: 'brown_belt', label: 'Brown Leather Belt', color: '#7C4A26', tone: 'brown' },
-        { id: 'black_belt', label: 'Black Leather Belt', color: '#111827', tone: 'black' },
-        { id: 'navy_woven', label: 'Navy Woven Belt', color: '#1E3A8A', tone: 'navy' }
-      ]
-    };
-
-    let publicCloset = JSON.parse(JSON.stringify(STARTER_CLOSET));
-    try {
-      const savedCloset = JSON.parse(localStorage.getItem('abonehead_public_closet') || 'null');
-      if (savedCloset && savedCloset.shirt && savedCloset.trousers && savedCloset.shoes) {
-        publicCloset = savedCloset;
-      }
-    } catch (e) {}
-
-    function savePublicCloset() {
-      try { localStorage.setItem('abonehead_public_closet', JSON.stringify(publicCloset)); } catch (e) {}
-    }
-
-    const wqState = {
-      shirt: 'white_ocbd',
-      trousers: 'navy_chino',
-      layer: 'none',
-      shoes: 'white_sneak',
-      belt: 'brown_belt'
-    };
-
-    function getItem(cat) {
-      const arr = publicCloset[cat] || STARTER_CLOSET[cat];
-      return arr.find(i => i.id === wqState[cat]) || arr[0];
-    }
-
-    function evaluateOutfit() {
-      const sh = getItem('shirt');
-      const tr = getItem('trousers');
-      const ly = getItem('layer');
-      const so = getItem('shoes');
-      const bl = getItem('belt');
-
-      const issues = [];
-      let score = 96;
-
-      if (so.loud && (ly.type === 'blazer' || sh.pattern === 'stripe')) {
-        issues.push('One Statement Law: loud retro runners clash with a blazer or striped shirt.');
-        score -= 35;
-      }
-      if (ly.id === 'navy_crew' && tr.id === 'navy_chino') {
-        issues.push('Navy crewneck on navy chinos blends together — try khaki or olive trousers.');
-        score -= 18;
-      }
-      if (ly.id === 'olive_bomber' && tr.id === 'olive_chino') {
-        issues.push('Olive-on-olive looks like a uniform — swap to navy chinos or dark denim.');
-        score -= 22;
-      }
-      if (ly.type === 'blazer' && sh.id === 'white_tee' && so.id === 'brown_loafer') {
-        issues.push('Loafers + blazer want a collared shirt rather than a plain tee.');
-        score -= 15;
-      }
-      if (so.tone === 'brown' && bl.tone === 'black') {
-        issues.push('Brown shoes with a black belt — switch to the brown leather or navy woven belt.');
-        score -= 14;
-      }
-
-      if (score >= 85) {
-        return { cls: 'ready', label: 'READY! // ' + score + ' PTS', note: 'Balanced colors and clean proportions. Good to walk out the door.' };
-      }
-      if (score >= 68) {
-        return { cls: 'caution', label: 'CAUTION! // ' + score + ' PTS', note: issues[0] };
-      }
-      return { cls: 'clash', label: 'CLASH! // ' + score + ' PTS', note: issues[0] };
-    }
-
-    function renderAvatar() {
-      const sh = getItem('shirt');
-      const tr = getItem('trousers');
-      const ly = getItem('layer');
-      const so = getItem('shoes');
-      const bl = getItem('belt');
-
-      const torsoColor = ly.type === 'jumper' ? ly.color : sh.color;
-      const sleeveColor = ly.type !== 'none' ? ly.color : sh.color;
-      const blazerSides = (ly.type === 'blazer' || ly.type === 'jacket')
-        ? '<rect x="4" y="5" width="2" height="5" fill="' + ly.color + '"/><rect x="10" y="5" width="2" height="5" fill="' + ly.color + '"/>'
-        : '';
-      const stripeOverlay = (sh.pattern === 'stripe' && ly.type !== 'jumper')
-        ? '<rect x="6" y="5" width="1" height="5" fill="#EFF6FF"/><rect x="8" y="5" width="1" height="5" fill="#EFF6FF"/>'
-        : '';
-
-      document.getElementById('wqAvatarBox').innerHTML =
-        '<svg width="80" height="96" viewBox="0 0 16 20" shape-rendering="crispEdges">' +
-          '<rect x="6" y="1" width="4" height="1" fill="#4A321F"/>' +
-          '<rect x="5" y="2" width="6" height="3" fill="#F6C89F"/>' +
-          '<rect x="6" y="3" width="1" height="1" fill="#0B0C14"/>' +
-          '<rect x="9" y="3" width="1" height="1" fill="#0B0C14"/>' +
-          '<rect x="4" y="5" width="8" height="5" fill="' + torsoColor + '"/>' +
-          stripeOverlay +
-          blazerSides +
-          '<rect x="2" y="5" width="2" height="4" fill="' + sleeveColor + '"/>' +
-          '<rect x="12" y="5" width="2" height="4" fill="' + sleeveColor + '"/>' +
-          '<rect x="2" y="9" width="2" height="1" fill="#F6C89F"/>' +
-          '<rect x="12" y="9" width="2" height="1" fill="#F6C89F"/>' +
-          '<rect x="4" y="10" width="8" height="1" fill="' + bl.color + '"/>' +
-          '<rect x="7" y="10" width="2" height="1" fill="#CBD5E1"/>' +
-          '<rect x="4" y="11" width="3" height="6" fill="' + tr.color + '"/>' +
-          '<rect x="9" y="11" width="3" height="6" fill="' + tr.color + '"/>' +
-          '<rect x="7" y="11" width="2" height="2" fill="' + tr.color + '"/>' +
-          '<rect x="3" y="17" width="4" height="2" fill="' + so.color + '"/>' +
-          '<rect x="9" y="17" width="4" height="2" fill="' + so.color + '"/>' +
-        '</svg>';
-    }
-
-    function renderWardrobeQuest() {
-      const verdict = evaluateOutfit();
-      const vEl = document.getElementById('wqVerdict');
-      vEl.className = 'wq-verdict ' + verdict.cls;
-      vEl.textContent = verdict.label;
-      document.getElementById('wqNote').textContent = verdict.note;
-      document.getElementById('wqSummary').textContent =
-        getItem('shirt').label + ' + ' + getItem('trousers').label +
-        (wqState.layer !== 'none' ? ' + ' + getItem('layer').label : '') +
-        ' + ' + getItem('shoes').label;
-
-      renderAvatar();
-
-      const catsWrap = document.getElementById('wqCats');
-      catsWrap.innerHTML = '';
-      const labels = {
-        shirt: '01 SHIRT',
-        trousers: '02 TROUSERS',
-        layer: '03 LAYER',
-        shoes: '04 SHOES',
-        belt: '05 BELT'
-      };
-      Object.keys(publicCloset).forEach(cat => {
-        const block = document.createElement('div');
-        const lbl = document.createElement('div');
-        lbl.className = 'wq-cat-label';
-        lbl.textContent = labels[cat];
-        block.appendChild(lbl);
-
-        const row = document.createElement('div');
-        row.className = 'wq-row';
-        publicCloset[cat].forEach(item => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'wq-chip' + (wqState[cat] === item.id ? ' selected' : '');
-          const sw = item.color !== 'transparent'
-            ? '<span class="swatch" style="background:' + item.color + '"></span>'
-            : '';
-          btn.innerHTML = sw + '<span>' + item.label + '</span>';
-          btn.addEventListener('click', () => {
-            wqState[cat] = item.id;
-            sfxClick();
-            renderWardrobeQuest();
-          });
-          row.appendChild(btn);
-        });
-        block.appendChild(row);
-        catsWrap.appendChild(block);
-      });
-      renderManageList();
-    }
-
-    function renderManageList() {
-      const list = document.getElementById('wqManageList');
-      if (!list) return;
-      list.innerHTML = '';
-      const activeCat = document.getElementById('wqAddCat').value;
-      const items = publicCloset[activeCat] || [];
-      items.forEach(item => {
-        if (item.id === 'none') return;
-        const chip = document.createElement('span');
-        chip.className = 'wq-del-chip';
-        chip.innerHTML = '<span class="swatch" style="background:' + item.color + '"></span><span>' + item.label + '</span>';
-        if (items.length > 1) {
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'wq-del-btn';
-          del.title = 'Remove ' + item.label;
-          del.textContent = '×';
-          del.addEventListener('click', () => {
-            publicCloset[activeCat] = publicCloset[activeCat].filter(x => x.id !== item.id);
-            if (wqState[activeCat] === item.id) wqState[activeCat] = publicCloset[activeCat][0].id;
-            savePublicCloset();
-            sfxClick();
-            renderWardrobeQuest();
-            showToast('REMOVED: ' + item.label.toUpperCase());
-          });
-          chip.appendChild(del);
-        }
-        list.appendChild(chip);
-      });
-    }
-
-    document.getElementById('wqEditBtn').addEventListener('click', () => {
-      const ed = document.getElementById('wqEditor');
-      ed.classList.toggle('open');
-      sfxClick();
-      renderManageList();
-    });
-
-    document.getElementById('wqAddCat').addEventListener('change', renderManageList);
-
-    document.getElementById('wqAddBtn').addEventListener('click', () => {
-      const cat = document.getElementById('wqAddCat').value;
-      const nameEl = document.getElementById('wqAddName');
-      const label = (nameEl.value || '').trim();
-      const color = document.getElementById('wqAddColor').value || '#3B82F6';
-      const style = document.getElementById('wqAddStyle').value;
-      if (!label) {
-        showToast('ENTER AN ITEM NAME FIRST');
-        return;
-      }
-      const id = 'custom_' + Date.now();
-      const newItem = {
-        id: id,
-        label: label,
-        color: color,
-        pattern: style === 'stripe' ? 'stripe' : 'solid',
-        loud: style === 'loud',
-        tone: style === 'loud' ? 'loud' : 'neutral',
-        type: cat === 'layer' ? 'jacket' : 'standard',
-        formality: 2
-      };
-      publicCloset[cat].push(newItem);
-      wqState[cat] = id;
-      nameEl.value = '';
-      savePublicCloset();
-      sfxPowerup();
-      renderWardrobeQuest();
-      showToast('ADDED TO YOUR CLOSET!');
-    });
-
-    document.getElementById('wqPhotoInput').addEventListener('change', (ev) => {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 24;
-          canvas.height = 24;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 24, 24);
-          const data = ctx.getImageData(6, 6, 12, 12).data;
-          let r = 0, g = 0, b = 0, n = 0;
-          for (let i = 0; i < data.length; i += 4) {
-            r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
-          }
-          if (n > 0) {
-            const hex = '#' + [r / n, g / n, b / n].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
-            document.getElementById('wqAddColor').value = hex;
-            sfxCoin();
-            showToast('COLOR SAMPLED: ' + hex.toUpperCase());
-          }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      ev.target.value = '';
-    });
-
-    let resetArmed = false;
-    document.getElementById('wqResetBtn').addEventListener('click', () => {
-      const btn = document.getElementById('wqResetBtn');
-      if (!resetArmed) {
-        resetArmed = true;
-        btn.textContent = 'TAP AGAIN TO RESET';
-        setTimeout(() => { resetArmed = false; btn.textContent = '↺ RESET STARTER'; }, 3000);
-        return;
-      }
-      resetArmed = false;
-      btn.textContent = '↺ RESET STARTER';
-      publicCloset = JSON.parse(JSON.stringify(STARTER_CLOSET));
-      Object.keys(publicCloset).forEach(c => { wqState[c] = publicCloset[c][0].id; });
-      savePublicCloset();
-      sfxClick();
-      renderWardrobeQuest();
-      showToast('STARTER CLOSET RESTORED');
-    });
-
-    function openWardrobeQuest() {
-      sfxPowerup();
-      window.location.href = './manapps/wardrobe/';
-    }
-
-    document.getElementById('launchWqBtn').addEventListener('click', openWardrobeQuest);
-    document.getElementById('aboutPlayBtn').addEventListener('click', openWardrobeQuest);
-    document.getElementById('wqCloseBtn').addEventListener('click', () => {
-      document.getElementById('wqCabinet').classList.remove('open');
-      sfxClick();
-    });
-
-    document.getElementById('wqAutoBtn').addEventListener('click', () => {
-      for (let tries = 0; tries < 25; tries++) {
-        Object.keys(publicCloset).forEach(cat => {
-          const arr = publicCloset[cat];
-          wqState[cat] = arr[Math.floor(Math.random() * arr.length)].id;
-        });
-        if (evaluateOutfit().cls === 'ready') break;
-      }
-      sfxPowerup();
-      renderWardrobeQuest();
-      showToast('AUTO-FIT EQUIPPED!');
-    });
-
     // --- Retro Visitor Counter ---
     function initVisitorCounter() {
       const el = document.getElementById('visitorDigits');
@@ -1441,7 +1033,6 @@
     // --- Init ---
     renderCredits();
     renderVotes();
-    renderWardrobeQuest();
     initVisitorCounter();
     const initHash = (location.hash || '').replace('#', '');
     if (initHash) setStage(initHash, true);
